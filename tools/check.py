@@ -328,6 +328,17 @@ class Rules(unittest.TestCase):
         self.assertIn('\n## Cite this work\n', texts['README.md'])
         self.assertIn('https://github.com/pivezhan/csc4110#cite-this-work', HOME.links)
 
+    def test_the_licence_is_named_everywhere_with_what_it_leaves_out(self):
+        deed = 'https://creativecommons.org/licenses/by/4.0/'
+        self.assertTrue((ROOT / 'LICENSE').read_text().startswith('Attribution 4.0 International\n'))
+        self.assertIn('\nlicense: CC-BY-4.0\n', (ROOT / 'CITATION.cff').read_text())
+        self.assertIn('[CC BY 4.0](LICENSE)', (ROOT / 'CREDITS.md').read_text())
+        self.assertIn(deed, HOME.links)
+        rights = (ROOT / 'README.md').read_text().split('\n## Rights\n')[1]
+        for part in (deed, '(LICENSE)', '(CREDITS.md)', '(#cite-this-work)', 'portraits', 'team projects', 'The code'):
+            with self.subTest(part):
+                self.assertIn(part, rights)
+
     def test_fonts_come_with_their_licence(self):
         licence = (DOCS / 'fonts' / 'OFL.txt').read_text()
         for font in DOCS.rglob('*.woff2'):

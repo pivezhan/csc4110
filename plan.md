@@ -41,7 +41,7 @@ private.
 ## THE REQUIREMENTS
 
 Origin: the owner, 2026-12-22; R-16 the same evening, R-17 and R-18 on 2026-12-23, R-19 on 2026-12-24,
-R-20 to R-23 on 2026-12-25, R-24 on 2026-12-26. All are "must" except R-12, a "should".
+R-20 to R-23 on 2026-12-25, R-24 and R-25 on 2026-12-26. All are "must" except R-12, a "should".
 
 | R-id | Requirement (one sentence, testable) | Kind | Acceptance test (what a user does and sees) | Status |
 |---|---|---|---|---|
@@ -69,6 +69,7 @@ R-20 to R-23 on 2026-12-25, R-24 on 2026-12-26. All are "must" except R-12, a "s
 | R-22 | When a visitor clicks a sentence or an arrow at a drawing, the drawing shall play the part that belongs to it. | functional | A-22: open Lecture 2, slide 10; the arrow leads to the next requirement, on the board and in its sentence, and Toss stops where the next requirement applies. On any slide click a sentence; its part lights up and builds itself again | met, 1.10.0 and 1.11.0; beside terminals and photos, 1.12.0 |
 | R-23 | Every slide shall be readable on a phone, upright and sideways. | non-functional, usability | A-23: open Lecture 2, slide 29, on a phone; every word is there and large enough. Turn the phone; the slide takes the whole width | met, 1.9.2 |
 | R-24 | The page and this repository shall ask everyone who uses the material to cite it, and give the citation ready to copy. | functional | A-24: open About; a sentence asks for it and leads to the citation in `README.md`. The button "Cite this repository" on GitHub gives the same one, also for BibTeX | met, 1.13.0 |
+| R-25 | The page and this repository shall say under which licence others may reuse what was made for this page, and what that licence leaves out. | non-functional, legal | A-25: open About, `README.md`, Rights, and the repository on GitHub; all three name CC BY 4.0, and the README lists what it leaves out | open |
 
 ## THE TASKS
 
@@ -102,6 +103,7 @@ One task is one increment unless it says otherwise. A task names the requirement
   - [x] T-2.22 The versions before 1.12.1 are out of the public history (R-21)
   - [x] T-2.23 No weights and no letter scale in Lecture 0 (R-08)
   - [x] T-2.24 A citation, and the request to use it, on GitHub and on the About card (R-24)
+  - [ ] T-2.25 A licence for what was made for this page (R-25)
 - [ ] T-3 The names of the teams whose members have all agreed (R-09), and the repositories of those that want it
 - [ ] T-4 The first public version, 1.0.0 (all)
   - [x] T-4.1 Everything others made is licensed and credited, nothing personal is left (R-08, R-15, R-17)
@@ -121,7 +123,7 @@ One task is one increment unless it says otherwise. A task names the requirement
 | G-DATA | which projects appear, and which show their name and their repository | the briefs: answered 2026-12-23, all twelve, each under a plain description; the names and repositories: open until every member of a team has answered |
 | G-PHOTO | whether the classroom photo may be public; it shows people from behind | answered with G-PROD; the students are blurred |
 | G-LECTURES | whether every lecture may be public as it was taught, the first one with its course rules included | answered with G-PROD |
-| G-LICENCE | under which licence others may use the repository | open |
+| G-LICENCE | under which licence others may use the repository | the texts, drawings and pictures made for this page: answered 2026-12-26, CC BY 4.0; the code: open |
 
 ## RULES THAT BIND
 

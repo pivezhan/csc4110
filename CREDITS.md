@@ -1,6 +1,7 @@
 # Credits
 
-What comes from others and under which licence. Short quotations name their source on their slide.
+What comes from others and under which licence. Short quotations name their source on their slide. The licence of this
+page, [CC BY 4.0](LICENSE), covers only what was made for it; what others made keeps its own.
 
 ## Text
 
@@ -51,7 +52,7 @@ What comes from others and under which licence. Short quotations name their sour
 - Lecture 2, slide 6: the tree swing is an old
   [office joke](https://www.wikipedia.org/wiki/Tree_swing_cartoon) whose author is unknown. The ten pictures are new.
 - Lecture 1, slide 3: the definition follows [Pro Git](https://git-scm.com/book/en/v2), Scott Chacon and Ben Straub,
-  [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+  [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). That sentence keeps this licence.
 - Lecture 4, slides 12 to 30, follows Mike Cohn,
   [An Introduction to Scrum](https://www.mountaingoatsoftware.com/presentations/reusable-scrum-presentation),
   Mountain Goat Software, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shortened, reworded and
@@ -140,6 +141,7 @@ Adobe's Source Sans under a name of its own, as its licence asks.
 
 ## Made for this page
 
+- The texts, drawings and pictures are under [CC BY 4.0](LICENSE). `README.md`, Rights, says what that covers.
 - The 3D pictures, and most objects, people and scenes in the drawings, come from OpenAI's image model GPT Image 2,
   ordered through Codex with GPT-6.1 Terra. They show nobody real.
 - Claude Opus 5.6 by Anthropic wrote the code and the texts of the page and made the new drawings in the lectures.
