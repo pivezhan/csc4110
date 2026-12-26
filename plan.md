@@ -69,7 +69,7 @@ R-20 to R-23 on 2026-12-25, R-24 and R-25 on 2026-12-26. All are "must" except R
 | R-22 | When a visitor clicks a sentence or an arrow at a drawing, the drawing shall play the part that belongs to it. | functional | A-22: open Lecture 2, slide 10; the arrow leads to the next requirement, on the board and in its sentence, and Toss stops where the next requirement applies. On any slide click a sentence; its part lights up and builds itself again | met, 1.10.0 and 1.11.0; beside terminals and photos, 1.12.0 |
 | R-23 | Every slide shall be readable on a phone, upright and sideways. | non-functional, usability | A-23: open Lecture 2, slide 29, on a phone; every word is there and large enough. Turn the phone; the slide takes the whole width | met, 1.9.2 |
 | R-24 | The page and this repository shall ask everyone who uses the material to cite it, and give the citation ready to copy. | functional | A-24: open About; a sentence asks for it and leads to the citation in `README.md`. The button "Cite this repository" on GitHub gives the same one, also for BibTeX | met, 1.13.0 |
-| R-25 | The page and this repository shall say under which licence others may reuse what was made for this page, and what that licence leaves out. | non-functional, legal | A-25: open About, `README.md`, Rights, and the repository on GitHub; all three name CC BY 4.0 and, for the code, the MIT licence; the README lists what they leave out | met, 1.14.0; the code, open |
+| R-25 | The page and this repository shall say under which licence others may reuse what was made for this page, and what that licence leaves out. | non-functional, legal | A-25: open About, `README.md`, Rights, and the repository on GitHub; all three name CC BY 4.0 and, for the code, the MIT licence; the README lists what they leave out | met, 1.14.0; the code, 1.15.0 |
 
 ## THE TASKS
 
@@ -104,7 +104,7 @@ One task is one increment unless it says otherwise. A task names the requirement
   - [x] T-2.23 No weights and no letter scale in Lecture 0 (R-08)
   - [x] T-2.24 A citation, and the request to use it, on GitHub and on the About card (R-24)
   - [x] T-2.25 A licence for what was made for this page (R-25)
-  - [ ] T-2.26 A licence for its code (R-25)
+  - [x] T-2.26 A licence for its code (R-25)
 - [ ] T-3 The names of the teams whose members have all agreed (R-09), and the repositories of those that want it
 - [ ] T-4 The first public version, 1.0.0 (all)
   - [x] T-4.1 Everything others made is licensed and credited, nothing personal is left (R-08, R-15, R-17)
@@ -185,3 +185,4 @@ before.
 | X011 | 2026-12-26 | 10 | T-2.23 | version 1.12.2: at the word of the owner, Lecture 0 no longer shows the weights of the course and the letter scale; its first two slides name the dates in their place; R-08 says so; evidence in `devops/STATE.md` | T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
 | X012 | 2026-12-26 | 11 | T-2.24 | version 1.13.0: R-24 is met, the page and the repository ask for a citation and give it ready to copy; evidence in `devops/STATE.md` | T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
 | X013 | 2026-12-26 | 12 | T-2.25 | version 1.14.0: the owner answered G-LICENCE for the texts, drawings and pictures made for this page, CC BY 4.0; R-25 is met; evidence in `devops/STATE.md` | the licence of the code waits for G-LICENCE, T-3 for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
+| X014 | 2026-12-26 | 13 | T-2.26 | version 1.15.0: the owner answered the rest of G-LICENCE, anyone may use the code with a citation: the MIT licence, with the author, the title and the address in its copyright line; evidence in `devops/STATE.md` | T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
