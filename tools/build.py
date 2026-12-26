@@ -552,6 +552,7 @@ def page(teams, name):
 <p>This is the instructor’s own page, not an official Wayne State University site. The lectures show what was taught in {c['term']}, in the page’s own words and some with new examples; each one names its sources on its slides. The lectures from Version control to Architecture, and Code review, build on the course as Amiangshu Bosu taught it before.</p></div>
 <div class="credits"><p>Readings and videos belong to their authors, and the links lead to them. The people in the drawings are not real; where a slide shows a real person, it names them.</p>
 <p>Each project is its team’s own work, and the team is responsible for it. Its own name and its repository appear here once the whole team has agreed.</p>
+<p>If you use this material, {out('https://github.com/pivezhan/csc4110#cite-this-work', 'please cite it')}.</p>
 <p><a href="#ai">The AI models used for this page</a>. {out('https://github.com/pivezhan/csc4110/blob/main/CREDITS.md', 'Every source, photo and font with its licence')}. {out('https://github.com/pivezhan/csc4110', 'How the page is made')}.</p></div></div></article>
 <article class="view" id="ai"><div class="note ai"><h2 tabindex="-1">AI-use statement</h2>
 <p><a href="#introduction-s16">The course asks for one</a> with all work: which tool, and for what. This is the one for this page.</p>

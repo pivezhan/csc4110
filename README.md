@@ -14,6 +14,23 @@ first class to the final demos. Every stop opens its lecture, and carries its re
 
 The page is at <https://pivezhan.github.io/csc4110/>.
 
+## Cite this work
+
+If you use this material, please cite it:
+
+> Pivezhandi, M. (2026). *Software Engineering (CSC 4110): Interactive Lectures*. <https://pivezhan.github.io/csc4110/>
+
+```bibtex
+@misc{Pivezhandi_Software_Engineering_CSC_2026,
+  author = {Pivezhandi, Mohammad},
+  title = {{Software Engineering (CSC 4110): Interactive Lectures}},
+  url = {https://pivezhan.github.io/csc4110/},
+  year = {2026}
+}
+```
+
+The button "Cite this repository" on GitHub gives the same, from [CITATION.cff](CITATION.cff).
+
 ## AI-use statement
 
 [Lecture 0](https://pivezhan.github.io/csc4110/#introduction-s16) asks for one with all work: which tool, and for
@@ -127,4 +144,5 @@ pictures that move. A team project shows its name and its repository only after 
 ## Rights
 
 The slides name their sources, and the readings belong to their authors. [CREDITS.md](CREDITS.md) lists every
-photo and font with its licence. The rest has no licence yet, so please ask before you reuse it.
+photo and font with its licence. The rest has no licence yet, so please ask before you reuse it, and
+[cite it](#cite-this-work) when you do.

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use this material, please cite it.
+title: "Software Engineering (CSC 4110): Interactive Lectures"
+abstract: >-
+  The lectures, readings, exercises and assignments of CSC 4110, Software Engineering, as taught at Wayne State
+  University in Fall 2026.
+authors:
+  - given-names: Mohammad
+    family-names: Pivezhandi
+    affiliation: Wayne State University
+    website: https://pivezhan.github.io/
+keywords:
+  - software engineering
+  - interactive lectures
+  - teaching material
+url: https://pivezhan.github.io/csc4110/
+repository-code: https://github.com/pivezhan/csc4110
+preferred-citation:
+  type: website
+  title: "Software Engineering (CSC 4110): Interactive Lectures"
+  authors:
+    - given-names: Mohammad
+      family-names: Pivezhandi
+      affiliation: Wayne State University
+      website: https://pivezhan.github.io/
+  year: 2026
+  url: https://pivezhan.github.io/csc4110/

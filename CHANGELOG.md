@@ -3,6 +3,13 @@
 The newest version is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the
 numbers follow [Semantic Versioning](https://semver.org/). Version 1.0.0 is the first public one.
 
+## [1.13.0] - 2026-12-26
+
+### Added
+
+- A citation for everyone who uses the material: in the README, behind the button "Cite this repository" on GitHub,
+  and a sentence on the About card that asks for it.
+
 ## [1.12.2] - 2026-12-26
 
 ### Changed
