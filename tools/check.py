@@ -313,6 +313,21 @@ class Rules(unittest.TestCase):
                 self.assertIn(build.helped(), deck.path.read_text().split('</section>')[0])
                 self.assertIn('../index.html#ai', deck.links)
 
+    def test_the_citation_is_the_same_everywhere_and_the_page_asks_for_it(self):
+        texts = {name: (ROOT / name).read_text() for name in ('README.md', 'CITATION.cff')}
+        for name, text in texts.items():
+            for part in (
+                'If you use this material, please cite it',
+                'Pivezhandi',
+                f'{build.COURSE["title"]} ({build.COURSE["code"]}): Interactive Lectures',
+                build.COURSE['term'].split()[-1],
+                'https://pivezhan.github.io/csc4110/',
+            ):
+                with self.subTest(f'{name}: {part}'):
+                    self.assertIn(part, text)
+        self.assertIn('\n## Cite this work\n', texts['README.md'])
+        self.assertIn('https://github.com/pivezhan/csc4110#cite-this-work', HOME.links)
+
     def test_fonts_come_with_their_licence(self):
         licence = (DOCS / 'fonts' / 'OFL.txt').read_text()
         for font in DOCS.rglob('*.woff2'):
