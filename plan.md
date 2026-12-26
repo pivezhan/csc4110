@@ -21,8 +21,8 @@ governs and the disagreement is written here under RULES THAT BIND.
 
 One web page that shows what CSC 4110, Software Engineering, covered in Fall 2026: the semester as a
 timeline, and behind every stop its lecture, its reading and its assignment. It is for students, for
-colleagues and for anyone who follows a link to it. It is an information page: it says nothing about marks. The one
-exception is Lecture 0, which shows the rules of the course as they were taught (gate G-LECTURES).
+colleagues and for anyone who follows a link to it. It is an information page: it shows no grading scale. Lecture 0
+shows the house rules of the course as they were taught (gate G-LECTURES), without its weights and letters.
 
 It is a static site. In production means: at https://pivezhan.github.io/csc4110/, the folder `csc4110` of the
 owner's site, which is a copy of `docs/` on `main`. The owner gave his word on 2026-12-23; until then it was
@@ -52,7 +52,7 @@ R-20 to R-23 on 2026-12-25. All are "must" except R-12, a "should".
 | R-05 | The page shall name the reading of a lecture and its author, say what to look for where the course gave a list, and link to it. | functional | A-05: open a reading; the title, the author, a button and a list of parts are there. A lecture without a reading has no book on its picture | met, 0.3.0 |
 | R-06 | The page shall show the exercises of every lecture, each with the way to its slide, and the assignments step by step. | functional | A-06: open Assignments, choose Patterns, choose an exercise; the lecture opens at that slide | met, 0.3.0 |
 | R-07 | The lectures shall keep the content that was taught, without quiz hints, and have interactive pictures. | functional | A-07: compare a slide with the one taught; it says the same, the drawing moves | met, 0.3.0 |
-| R-08 | The page shall contain nothing about marks outside the course rules of Lecture 0, no student data and no e-mail address. | functional | A-08: search the page for "quiz", "grade" or an address; there is none | met, 1.0.0 |
+| R-08 | The page shall contain no grading scale, nothing about marks outside the house rules of Lecture 0, no student data and no e-mail address. | functional | A-08: search the page for "quiz", "grade" or an address; there is none. Search Lecture 0 for a weight or a letter scale; there is none | met, 1.0.0; the scale left in 1.12.2 |
 | R-09 | The page shall show the own name and the repository of a team project only when every member has agreed. | functional | A-09: a name or a repository without the date of the agreement in `src/teams.json` fails the tests; so does a name from `drafts/teams.json` anywhere else | met, 1.1.0; the names follow with T-3 |
 | R-10 | Every view shall fit the screens of the table above. | non-functional, usability | A-10: open the timeline, a reading, an assignment and a project on a phone and on a laptop; every word is there | met, 0.3.0 |
 | R-11 | The page shall be usable by keyboard and without motion, and keep the rules of the table above. | non-functional, accessibility | A-11: reach a lecture with the arrow keys and Enter, leave it with Escape | met, 0.3.0 |
@@ -99,6 +99,7 @@ One task is one increment unless it says otherwise. A task names the requirement
   - [x] T-2.20 The process files in words of their own (R-21)
   - [x] T-2.21 Fresh readers for every slide, text and address; what they found is repaired and read again (R-07, R-18)
   - [x] T-2.22 The versions before 1.12.1 are out of the public history (R-21)
+  - [x] T-2.23 No weights and no letter scale in Lecture 0 (R-08)
 - [ ] T-3 The names of the teams whose members have all agreed (R-09), and the repositories of those that want it
 - [ ] T-4 The first public version, 1.0.0 (all)
   - [x] T-4.1 Everything others made is licensed and credited, nothing personal is left (R-08, R-15, R-17)
@@ -127,8 +128,8 @@ One task is one increment unless it says otherwise. A task names the requirement
   move. A new version of a lecture is a new file that ends in `_interactive`; the decks of the course are never edited.
 - What others made comes with an open licence and a line in `CREDITS.md`, or stays out. No logo of the
   university.
-- Nothing about marks outside Lecture 0, no student data, no e-mail address. Drafts (`drafts/`, `docs/draft*`) are never
-  committed.
+- No grading scale, and nothing about marks outside the house rules of Lecture 0. No student data, no e-mail address.
+  Drafts (`drafts/`, `docs/draft*`) are never committed.
 - A Home icon on every view, and no scrolling on the timeline.
 - Text on the page is short. New pictures show things, never abstract people.
 - `docs/` is built by `tools/build.py` and committed all the same, because the public page is a copy of it. The

@@ -3,6 +3,18 @@
 The newest version is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the
 numbers follow [Semantic Versioning](https://semver.org/). Version 1.0.0 is the first public one.
 
+## [1.12.2] - 2026-12-26
+
+### Changed
+
+- Lecture 0 names the dates of the quizzes and the exams where its first two slides named the parts of the grade.
+- The slides of Lecture 0 after slide 8 move up by two. Their addresses stay the same.
+
+### Removed
+
+- The two slides of Lecture 0 with the weights of the course and the letter scale. This is an information page, and a
+  grading scale belongs to the syllabus of a semester.
+
 ## [1.12.1] - 2026-12-26
 
 ### Fixed
