@@ -3,6 +3,14 @@
 The newest version is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the
 numbers follow [Semantic Versioning](https://semver.org/). Version 1.0.0 is the first public one.
 
+## [1.14.0] - 2026-12-26
+
+### Added
+
+- A licence, [CC BY 4.0](LICENSE): anyone may reuse the texts, drawings and pictures made for this page and has to name
+  it. The README says what the licence leaves out: what comes from others, the portraits and the classroom photo, the
+  team projects, and the code. The About card names it, too.
+
 ## [1.13.0] - 2026-12-26
 
 ### Added

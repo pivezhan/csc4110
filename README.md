@@ -143,6 +143,20 @@ pictures that move. A team project shows its name and its repository only after 
 
 ## Rights
 
-The slides name their sources, and the readings belong to their authors. [CREDITS.md](CREDITS.md) lists every
-photo and font with its licence. The rest has no licence yet, so please ask before you reuse it, and
-[cite it](#cite-this-work) when you do.
+The texts, drawings and pictures made for this page are under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence in [LICENSE](LICENSE). Copy them, change them
+and use them in a course of your own, as long as you [cite this work](#cite-this-work), link to the licence and say
+what you changed.
+
+The licence does not cover:
+
+- What comes from others, such as photos, fonts, quotations and the texts that some slides follow.
+  [CREDITS.md](CREDITS.md) lists it with its authors and their terms. Readings and videos belong to their authors.
+- The classroom photo and the portraits of the people who taught the course. Please do not reuse them.
+- The team projects. They belong to their teams.
+- The code, which means everything in `tools/` and the scripts and styles in `docs/`. It has no licence yet, so please
+  ask first.
+
+AI models helped to make this material. What no person made may have no copyright
+([Lecture 24, slide 17](https://pivezhan.github.io/csc4110/#responsibility-s17)), and then the licence asks for
+nothing. Please cite it all the same.

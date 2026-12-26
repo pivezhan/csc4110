@@ -15,6 +15,7 @@ keywords:
   - teaching material
 url: https://pivezhan.github.io/csc4110/
 repository-code: https://github.com/pivezhan/csc4110
+license: CC-BY-4.0
 preferred-citation:
   type: website
   title: "Software Engineering (CSC 4110): Interactive Lectures"
