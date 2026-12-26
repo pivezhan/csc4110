@@ -148,15 +148,18 @@ The texts, drawings and pictures made for this page are under
 and use them in a course of your own, as long as you [cite this work](#cite-this-work), link to the licence and say
 what you changed.
 
-The licence does not cover:
+The code is under the [MIT licence](LICENSE-CODE): the programs on the slides, everything in `tools/`, and the scripts
+and styles in `docs/`. Anyone may use it with a citation: the copyright line, which names the author, the title and the
+address, has to stay in every copy. Please [cite this work](#cite-this-work) as well, in the page or the paper that uses
+the code.
 
-- What comes from others, such as photos, fonts, quotations and the texts that some slides follow.
+The licences do not cover:
+
+- What comes from others, such as photos, fonts, quotations and the texts and code that some slides follow.
   [CREDITS.md](CREDITS.md) lists it with its authors and their terms. Readings and videos belong to their authors.
 - The classroom photo and the portraits of the people who taught the course. Please do not reuse them.
 - The team projects. They belong to their teams.
-- The code, which means everything in `tools/` and the scripts and styles in `docs/`. It has no licence yet, so please
-  ask first.
 
 AI models helped to make this material. What no person made may have no copyright
-([Lecture 24, slide 17](https://pivezhan.github.io/csc4110/#responsibility-s17)), and then the licence asks for
+([Lecture 24, slide 17](https://pivezhan.github.io/csc4110/#responsibility-s17)), and then the licences ask for
 nothing. Please cite it all the same.

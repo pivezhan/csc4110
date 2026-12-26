@@ -1,7 +1,8 @@
 # Credits
 
-What comes from others and under which licence. Short quotations name their source on their slide. The licence of this
-page, [CC BY 4.0](LICENSE), covers only what was made for it; what others made keeps its own.
+What comes from others and under which licence. Short quotations name their source on their slide. The licences of this
+page, [CC BY 4.0](LICENSE) and for its code the [MIT licence](LICENSE-CODE), cover only what was made for it; what
+others made keeps its own.
 
 ## Text
 
@@ -141,7 +142,8 @@ Adobe's Source Sans under a name of its own, as its licence asks.
 
 ## Made for this page
 
-- The texts, drawings and pictures are under [CC BY 4.0](LICENSE). `README.md`, Rights, says what that covers.
+- The texts, drawings and pictures are under [CC BY 4.0](LICENSE), the code is under the [MIT licence](LICENSE-CODE).
+  `README.md`, Rights, says what that covers.
 - The 3D pictures, and most objects, people and scenes in the drawings, come from OpenAI's image model GPT Image 2,
   ordered through Codex with GPT-6.1 Terra. They show nobody real.
 - Claude Opus 5.6 by Anthropic wrote the code and the texts of the page and made the new drawings in the lectures.

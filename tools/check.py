@@ -328,14 +328,31 @@ class Rules(unittest.TestCase):
         self.assertIn('\n## Cite this work\n', texts['README.md'])
         self.assertIn('https://github.com/pivezhan/csc4110#cite-this-work', HOME.links)
 
-    def test_the_licence_is_named_everywhere_with_what_it_leaves_out(self):
+    def test_the_licences_are_named_everywhere_with_what_they_leave_out(self):
         deed = 'https://creativecommons.org/licenses/by/4.0/'
         self.assertTrue((ROOT / 'LICENSE').read_text().startswith('Attribution 4.0 International\n'))
         self.assertIn('\nlicense: CC-BY-4.0\n', (ROOT / 'CITATION.cff').read_text())
-        self.assertIn('[CC BY 4.0](LICENSE)', (ROOT / 'CREDITS.md').read_text())
+        code = (ROOT / 'LICENSE-CODE').read_text()
+        self.assertTrue(code.startswith('MIT License\n'))
+        for part in ('Mohammad Pivezhandi', 'Interactive Lectures', 'https://pivezhan.github.io/csc4110/'):
+            with self.subTest(f'the copyright line: {part}'):
+                self.assertIn(part, code.split('\n\n')[1])
+        for part in ('[CC BY 4.0](LICENSE)', '[MIT licence](LICENSE-CODE)'):
+            with self.subTest(f'CREDITS.md: {part}'):
+                self.assertIn(part, (ROOT / 'CREDITS.md').read_text())
         self.assertIn(deed, HOME.links)
+        self.assertIn('https://github.com/pivezhan/csc4110/blob/main/LICENSE-CODE', HOME.links)
         rights = (ROOT / 'README.md').read_text().split('\n## Rights\n')[1]
-        for part in (deed, '(LICENSE)', '(CREDITS.md)', '(#cite-this-work)', 'portraits', 'team projects', 'The code'):
+        for part in (
+            deed,
+            '(LICENSE)',
+            '(LICENSE-CODE)',
+            '(CREDITS.md)',
+            '(#cite-this-work)',
+            'portraits',
+            'team projects',
+            'The code',
+        ):
             with self.subTest(part):
                 self.assertIn(part, rights)
 

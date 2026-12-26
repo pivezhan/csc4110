@@ -3,6 +3,13 @@
 The newest version is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the
 numbers follow [Semantic Versioning](https://semver.org/). Version 1.0.0 is the first public one.
 
+## [1.15.0] - 2026-12-26
+
+### Added
+
+- The [MIT licence](LICENSE-CODE) for the code: anyone may use it. The line with the author, the title and the address
+  stays in every copy, and the README asks for a citation as well.
+
 ## [1.14.0] - 2026-12-26
 
 ### Added
