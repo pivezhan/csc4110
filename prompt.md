@@ -11,11 +11,11 @@ does; this file only names them and binds them to this project.
 
 | Field | Value |
 |---|---|
-| Run | 12: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
+| Run | 13: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
 | Increment | the first of these that is answered: T-2 (the owner wants something else changed), T-3 (G-DATA, the names), T-1.1 (G-CI) |
-| Entry state | `main` builds and passes every test by hand at 1.13.0, no workflow run yet; production: 1.13.0 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
-| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.13.0 after G-RELEASE |
-| Human gates to put before the owner at the start of the run | G-ARCH, G-CI, G-RELEASE, G-DATA, G-LICENCE |
+| Entry state | `main` builds and passes every test by hand at 1.14.0, no workflow run yet; production: 1.14.0 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
+| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.14.0 after G-RELEASE |
+| Human gates to put before the owner at the start of the run | G-ARCH, G-CI, G-RELEASE, G-DATA, G-LICENCE for the code |
 | Stop when | the increment's rows are complete in `devops/STATE.md` or every gap is written with its reason; then P-LOG |
 
 Previous runs:
@@ -34,6 +34,7 @@ Previous runs:
 | 9 | T-2.15 to T-2.22: words, examples and drawings of this page's own, a board game to play, sentences that play their part, phones, fresh readers for everything, versions 1.8.0 to 1.12.1; the older versions are out of the public history | plan.md X010 |
 | 10 | T-2.23: no weights and no letter scale in Lecture 0, version 1.12.2 | plan.md X011 |
 | 11 | T-2.24: a citation, and the request to use it, version 1.13.0 | plan.md X012 |
+| 12 | T-2.25: CC BY 4.0 for what was made for this page, version 1.14.0 | plan.md X013 |
 
 ---
 
