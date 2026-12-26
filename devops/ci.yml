@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 9 * * 1' # every Monday: is there a warning about a test package?
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Format and lint
+        run: |
+          pip install --quiet -r requirements-dev.txt
+          ruff format --check tools
+          ruff check tools
+          npx --yes prettier@3.10.3 --check docs/page.js docs/page.css docs/lectures/lib/deck.js docs/lectures/lib/deck.css
+      - name: Build (the committed site has to be the same)
+        run: |
+          python3 tools/build.py
+          git status --short -- docs
+          test -z "$(git status --porcelain -- docs)"
+      - name: Unit tests
+        run: python3 tools/check.py -v
+      - name: Audit of the test packages
+        run: |
+          pip install --quiet pip-audit==2.10.1
+          pip-audit -r requirements-dev.txt
+
+  browser:
+    needs: check
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r requirements-dev.txt
+      - run: python3 -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Browser tests
+        run: python3 tools/browser_test.py ${{ matrix.engine }}

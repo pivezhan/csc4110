@@ -1,0 +1,1309 @@
+{
+ "title": "Software Engineering",
+ "code": "CSC 4110",
+ "term": "Fall 2026",
+ "school": "Wayne State University",
+ "instructor": "Dr. Mohammad Pivezhandi",
+ "staff": [
+  ["Saeed Bakhshan", "Lecture grader", "saeed"],
+  ["Anik Tahabilder", "Lab lecturer, section 003", "anik"],
+  ["Aditi Sarker", "Lab lecturer, section 005", "aditi"],
+  ["Arif Shariar Rahman", "Lab grader"]
+ ],
+ "ai": [
+  ["Claude Opus 5.6", "Anthropic", "The code and the texts of this page, and the new drawings in its lectures."],
+  ["GPT Image 2", "OpenAI", "The 3D pictures, and most objects, people and scenes in the drawings, ordered through Codex with GPT-6.1 Terra. They show nobody real."],
+  ["Claude Opus 5, Opus 5.5, Fable 5 and Fable 5.1", "Anthropic", "Help with the lecture slides during the semester."],
+  ["Depth Anything V2", "Lihe Yang and others", "The depth in the pictures that lean with the pointer."]
+ ],
+ "stops": [
+  {
+   "id": "introduction",
+   "kind": "lecture",
+   "tone": 4,
+   "rest": 1,
+   "n": 0,
+   "label": "Introduction",
+   "title": "Course introduction",
+   "dates": "1 September",
+   "month": "September",
+   "deck": "Lecture_00_Course-Introduction",
+   "ideas": [
+    ["September", "Version control, requirements, lifecycle models and Scrum. The twelve teams form.", "A toy tree with green leaves"],
+    ["October", "UML, the first demos and architecture.", "The leaves have turned gold and red"],
+    ["November", "Design patterns, SOLID, testing, the second demos, TDD and program analysis.", "Most of the leaves have fallen"],
+    ["December", "From debugging to DevOps, software change, responsibility and the final demos.", "Snow lies on the bare branches"]
+   ],
+   "more": [],
+   "videos": [],
+   "exercises": [["s18", "Four cases", "May you use AI here, and must you say so?"]]
+  },
+  {
+   "id": "version-control",
+   "kind": "lecture",
+   "tone": 0,
+   "rest": 2,
+   "n": 1,
+   "label": "Version control",
+   "title": "Version control",
+   "dates": "3, 8 and 10 September",
+   "deck": "Lecture_01_Version-Control",
+   "ideas": [
+    ["Commit", "A snapshot of every file, with its author, its message and its parent.", "A toy railway: one straight track with four stations"],
+    ["Branch", "A movable pointer. New work grows beside main, and main keeps running.", "A gold track leaves the white one and runs beside it"],
+    ["Merge", "Two branches become one history again.", "The gold track curves back and rejoins the white one"],
+    ["Conflict", "Both sides changed the same lines. Git stops, and you decide.", "Two toy trains stand nose to nose on the same track"],
+    [
+     "With AI",
+     "The assistant types. You own what the history says.",
+     "A glowing glass cube rides on the train, and a brass key stands beside the track"
+    ]
+   ],
+   "reading": {
+    "title": "Version Control and Branch Management",
+    "by": "Titus Winters, in Software Engineering at Google, chapter 16",
+    "spine": "Software Engineering at Google",
+    "short": "Winters",
+    "url": "https://abseil.io/resources/swe-book/html/ch16.html",
+    "free": true,
+    "look": [
+     ["Why version control became non-optional", "", "https://abseil.io/resources/swe-book/html/ch16.html#why_is_version_control_importantquestio"],
+     ["Centralized against distributed", "", "https://abseil.io/resources/swe-book/html/ch16.html#centralized_vcs_versus_distributed_vcs"],
+     ["Trunk-based development", "", "https://abseil.io/resources/swe-book/html/ch16.html#dev_branches"],
+     ["The One-Version Rule", "", "https://abseil.io/resources/swe-book/html/ch16.html#the_quotation_markone_versionquotation"]
+    ]
+   },
+   "more": [["Pro Git", "https://git-scm.com/book/en/v2", "Chacon and Straub"]],
+   "videos": [
+    ["How Git Works, in 4 Minutes", "https://www.youtube.com/watch?v=e9lnsKot_SQ", "ByteByteGo"],
+    ["Never fear merge conflicts again", "https://www.youtube.com/watch?v=DloR0BOGNU0", "Philomatics"]
+   ],
+   "exercises": [
+    ["s24", "Patterns, by hand", "Which files does each .gitignore pattern reach?"],
+    ["s45", "A three-way merge, by hand", "Line by line: whose version wins, and where is the conflict?"]
+   ],
+   "work": {
+    "title": "Git and GitHub",
+    "what": "One small repository, from the first push to a conflict you resolve yourself.",
+    "links": [
+     ["The demo in the lecture", "#version-control-s20"],
+     ["Command cheatsheet", "files/Git_Cheatsheet.pdf"],
+     ["Command reference", "files/Git_Command_Reference.pdf"]
+    ],
+    "parts": [
+     [
+      "Git and an account",
+      ["Make a GitHub account and install Git from git-scm.com.", "Tell Git who you are. Every commit carries it."],
+      "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\""
+     ],
+     [
+      "Token or SSH key",
+      ["GitHub takes no password from the command line. Use a personal access token, or a key.", "Never commit a token."],
+      "ssh-keygen -t ed25519 -C \"you@example.com\""
+     ],
+     [
+      "The first push",
+      ["Create an empty repository on GitHub and clone it.", "Put a small program into it, such as the lecture’s kettle. Stage, commit, push."],
+      "git clone <your repository>\ncd <folder>\ngit status\ngit add kettle.cpp\ngit commit -m \"Add a program that times a kettle\"\ngit push -u origin main"
+     ],
+     [
+      "Branch and merge",
+      ["Write a README.md on GitHub, then pull: a fast-forward.", "Change one line on main and another on development. Then merge the two."],
+      "git pull\ngit branch development\ngit commit kettle.cpp -m \"Say what 4186 stands for\"\ngit switch development\ngit commit kettle.cpp -m \"Try a kettle of 3000 watts\"\ngit log --oneline --graph --all\ngit merge main\ngit push origin development"
+     ],
+     [
+      "A conflict",
+      [
+       "Change the first line of README.md on both branches, each time differently.",
+       "The merge stops. Decide what to keep, delete the three marker lines, commit."
+      ],
+      "git switch main\ngit merge development\n# edit README.md\ngit add README.md\ngit commit -m \"Make one title out of the two\"\ngit push origin main"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "requirements",
+   "kind": "lecture",
+   "tone": 1,
+   "rest": 1,
+   "n": 2,
+   "label": "Requirements",
+   "title": "Requirements",
+   "dates": "15 September",
+   "deck": "Lecture_02_Requirements",
+   "ideas": [
+    [
+     "Ask",
+     "Interviews, observation, documents, prototypes: each covers another’s blind spot.",
+     "A closed box with a magnifying glass, a notebook, a speech bubble and a small model around it"
+    ],
+    ["What, not how", "Describe the need and leave the solution open.", "A box with a star-shaped opening, and four blocks of different shapes"],
+    ["Write it down", "Short sentences with “shall”, each open to a check.", "A card with five ruled lines and a tick box on each"],
+    [
+     "Read it back",
+     "An error found after delivery can cost 100 times as much to fix.",
+     "A round block is stuck on the star-shaped opening while a caliper measures it"
+    ],
+    [
+     "With AI",
+     "The assistant writes the sentence. You still own the need.",
+     "A glowing glass cube beside a stack of blank cards, and a brass key on the box"
+    ]
+   ],
+   "reading": {
+    "title": "Requirement Gathering",
+    "by": "Rod Stephens, in Beginning Software Engineering, chapter 4",
+    "spine": "Beginning Software Engineering",
+    "short": "Stephens",
+    "url": "https://www.wiley.com/en-us/Beginning+Software+Engineering-p-9781118969144",
+    "free": false,
+    "look": [
+     ["What makes a requirement good", "Requirements defined", ""],
+     ["MOSCOW: must, should, could, won’t", "The MOSCOW method", ""],
+     ["FURPS and FURPS+", "Requirement categories", ""],
+     ["How to ask, watch and brainstorm", "Gathering requirements", ""],
+     ["How to write them down", "Recording requirements", ""],
+     ["Validation against verification", "Validation and verification", ""]
+    ]
+   },
+   "more": [["Software Defect Reduction Top 10 List", "https://www.cs.umd.edu/projects/SoftEng/ESEG/papers/82.78.pdf", "Boehm and Basili"]],
+   "videos": [["An introduction to Requirements Engineering", "https://www.youtube.com/watch?v=Ec0s0z5uXQ8", "Ian Sommerville"]],
+   "exercises": [
+    ["s10", "The board game", "Every toss plays the next functional requirement."],
+    ["s11", "The game’s qualities", "Toss for both players, then try to cheat the chat room."],
+    ["s28", "A requirements linter", "Three checks a program can make, and the one it can’t."],
+    ["s29", "Bad, or only fixable?", "Say the verdict before the click."]
+   ]
+  },
+  {
+   "id": "lifecycle",
+   "kind": "lecture",
+   "tone": 2,
+   "rest": 2,
+   "n": 3,
+   "label": "Lifecycle",
+   "title": "Lifecycle models",
+   "dates": "17 September",
+   "deck": "Lecture_03_Lifecycle",
+   "ideas": [
+    ["Five phases", "Requirements, design, implementation, testing, maintenance.", "Five cups in a row, with a gold marble in the first"],
+    ["Waterfall", "One phase at a time, each reviewed before the next.", "Water runs down five basins like a staircase"],
+    ["Spiral", "The biggest risk first, one loop at a time.", "A gold marble rolls down a spiral run"],
+    ["Staged delivery", "Ship the most valuable piece first, then the next.", "Five toy towers, each with one more gold floor than the last"],
+    ["With AI", "Only implementation is automated. You still choose the lifecycle.", "The third of the five cups is a glowing glass cube"]
+   ],
+   "reading": {
+    "title": "Managing the Development of Large Software Systems",
+    "by": "Winston W. Royce, 1970. The paper behind the waterfall",
+    "spine": "Managing the Development of Large Software Systems",
+    "short": "Royce",
+    "url": "https://www.praxisframework.org/files/royce1970.pdf",
+    "free": true,
+    "further": true,
+    "look": []
+   },
+   "more": [],
+   "videos": [
+    ["Waterfall Process", "https://www.youtube.com/watch?v=5A5XCuWMG4o", "Georgia Tech and Udacity"],
+    ["Spiral Model", "https://www.youtube.com/watch?v=y2CnstDLhXM", "Gate Smashers"]
+   ],
+   "exercises": [["s10", "The price of a late defect", "Price the same thirty defects in two projects."]]
+  },
+  {
+   "id": "kickoff",
+   "kind": "project",
+   "rest": 0,
+   "label": "Kickoff",
+   "title": "Project kickoff",
+   "dates": "22 and 24 September",
+   "text": "Every student proposes a project that solves a real problem. About one in five is chosen.",
+   "alt": "A tray of white pegs, about one in five of them gold"
+  },
+  {
+   "id": "scrum",
+   "kind": "lecture",
+   "tone": 3,
+   "rest": 1,
+   "n": 4,
+   "label": "Scrum",
+   "title": "Agile and Scrum",
+   "dates": "29 September",
+   "deck": "Lecture_04_Agile",
+   "ideas": [
+    ["Backlog", "Everything the product might need, in order of value.", "A stack of wooden slabs with the gold ones on top"],
+    ["Sprint", "Two to four weeks with a fixed goal. New requests wait.", "Three gold slabs inside a round track, and the rest held back by a gate"],
+    ["Daily scrum", "Fifteen minutes, standing: yesterday, today, anything in the way?", "An hourglass stands in the middle of the round track"],
+    ["Review and retrospective", "Show the software, then inspect how you work.", "A finished gold boat and a mirror that reflects it"],
+    ["With AI", "The assistant takes the how. The rest is yours.", "A glowing glass cube stacks the gold slabs, and a brass key lies on the track"]
+   ],
+   "reading": {
+    "title": "The Scrum Guide",
+    "by": "Ken Schwaber and Jeff Sutherland, 2020",
+    "spine": "The Scrum Guide",
+    "short": "Schwaber, Sutherland",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "free": true,
+    "look": [
+     ["What Scrum is, and what it is not", "Scrum Definition", "https://scrumguides.org/scrum-guide.html#scrum-definition"],
+     ["Transparency, inspection, adaptation", "Scrum Theory", "https://scrumguides.org/scrum-guide.html#scrum-theory"],
+     ["The five values, and the one you find hardest", "Scrum Values", "https://scrumguides.org/scrum-guide.html#scrum-values"],
+     ["Who decides what", "Scrum Team", "https://scrumguides.org/scrum-guide.html#scrum-team"],
+     ["The Sprint, and the four events inside it", "Scrum Events", "https://scrumguides.org/scrum-guide.html#scrum-events"],
+     ["Two backlogs, the Increment, and their commitments", "Scrum Artifacts", "https://scrumguides.org/scrum-guide.html#scrum-artifacts"]
+    ]
+   },
+   "more": [["Manifesto for Agile Software Development", "https://agilemanifesto.org/", "2001"]],
+   "videos": [["Intro to Scrum in Under 10 Minutes", "https://www.youtube.com/watch?v=XU0llRltyFM", "Axosoft"]],
+   "exercises": [["s29", "Three burndowns to read", "Judge each sprint, then draw one from its tasks."]]
+  },
+  {
+   "id": "uml",
+   "kind": "lecture",
+   "tone": 4,
+   "rest": 2,
+   "n": 5,
+   "label": "UML",
+   "title": "UML",
+   "dates": "1, 6 and 8 October",
+   "month": "October",
+   "deck": "Lecture_05_UML",
+   "ideas": [
+    ["Model", "A simplified view: the important kept, the clutter left out.", "A detailed dollhouse beside a plain block model of it"],
+    ["Use cases", "What the system does, seen from outside.", "A closed house with three large push-buttons on its front"],
+    ["Class diagram", "Classes, what they hold, and the lines between them.", "Three small cabinets with drawers, joined by brass rods"],
+    [
+     "The diagram is the code",
+     "Every box is a class, every line is a line of code.",
+     "The cabinets stand on a drawing that shows the same boxes and lines"
+    ],
+    [
+     "With AI",
+     "It draws the boxes right and the connectors wrong. Check the lines.",
+     "A glowing glass cube between the cabinets, and rods that lead nowhere"
+    ]
+   ],
+   "reading": {
+    "title": "More on UML",
+    "by": "Stephen R. Schach, in Object-Oriented and Classical Software Engineering, chapter 17",
+    "spine": "Object-Oriented and Classical Software Engineering",
+    "short": "Schach",
+    "url": "https://www.mheducation.com/highered/product/object-oriented-and-classical-software-engineering-schach.html",
+    "free": false,
+    "look": [
+     ["UML is a language, not a methodology", "17.1", ""],
+     ["Class diagrams, and the five things a line can say", "17.2", ""],
+     ["Use-case diagrams", "17.4", ""],
+     ["Interaction diagrams and statecharts", "17.6, 17.7", ""],
+     ["Activity diagrams", "17.8", ""]
+    ]
+   },
+   "more": [["On the assessment of generative AI in modeling tasks", "https://doi.org/10.1007/s10270-023-01105-5", "Cámara and others"]],
+   "videos": [["UML class diagrams", "https://www.youtube.com/watch?v=6XrL5jXmTwM", "Lucid Software"]],
+   "exercises": [
+    ["s12", "The message diagram", "Four messages, one diamond."],
+    ["s34", "The diagram, line by line", "Four sentences: which line says each?"],
+    ["s46", "Four withdrawals", "Walk each one through the use case."]
+   ],
+   "work": {
+    "title": "PlantUML in ten minutes",
+    "what": "Type a diagram instead of drawing it.",
+    "links": [
+     ["The online editor", "https://www.plantuml.com/plantuml/"],
+     ["Class diagrams", "https://plantuml.com/class-diagram"],
+     ["Activity diagrams", "https://plantuml.com/activity-diagram-beta"]
+    ],
+    "parts": [
+     [
+      "Your first class",
+      ["Open the editor, type this and press Submit. The picture appears below it.", "A minus sign is private, a plus sign is public."],
+      "@startuml\nclass Student {\n  - name : str\n  + enrol(course : str)\n}\n@enduml",
+      "uml/first"
+     ],
+     [
+      "Members",
+      ["Plus is public, # is protected, minus is private.", "{static} underlines a member. {abstract} puts it in italics."],
+      "@startuml\nskinparam classAttributeIconSize 0\ninterface Payable {\n  + pay(amount : float)\n}\nabstract class Person {\n  # id : int\n  - __ssn : str\n  + {static} count : int\n  + describe() : str\n  + {abstract} role() : str\n}\n@enduml",
+      "uml/members"
+     ],
+     [
+      "Five relationships",
+      [
+       "A hollow triangle sits at the parent: solid line for a class, dashed for an interface.",
+       "A diamond sits at the whole. Filled: the parts die with it."
+      ],
+      "@startuml\ninterface Printable\nVehicle    <|-- Bike      : generalization\nPrintable  <|.. Report    : realization\nOrder \"1\" *-- \"*\" Line    : composition\nTeam  \"1\" o-- \"*\" Player  : aggregation\nGame      ..>   Dice      : dependency\n@enduml",
+      "uml/lines"
+     ],
+     [
+      "An activity diagram",
+      ["An action stands between a colon and a semicolon.", "|Name| switches to that swim lane."],
+      "@startuml\n|Customer|\nstart\n:Place an order;\n|Shop|\n:Check the shelf;\nif (in stock?) then (yes)\n  :Ship the order;\nelse (no)\n  :Offer a refund;\nendif\n|Customer|\n:Read the result;\nstop\n@enduml",
+      "uml/lanes"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sprint-1",
+   "kind": "project",
+   "rest": 1,
+   "label": "Sprint 1",
+   "title": "Sprint 1 demos",
+   "dates": "20 and 22 October",
+   "text": "Twelve teams of four to six students show working software to the whole class.",
+   "alt": "Twelve toy sailboats"
+  },
+  {
+   "id": "architecture",
+   "kind": "lecture",
+   "tone": 0,
+   "rest": 3,
+   "n": 6,
+   "label": "Architecture",
+   "title": "Architecture",
+   "dates": "27 October",
+   "deck": "Lecture_06_Architecture",
+   "ideas": [
+    ["Elements", "The parts of a system, what each one shows, and how they relate.", "The parts of a small bridge laid out side by side"],
+    ["Coupling", "Fewer connections, and a change spreads less.", "Three towers joined by only two cords, with a tangle of cut cords in front"],
+    ["Cohesion", "What belongs together sits together.", "Three small houses, each filled with one kind of thing"],
+    ["Style", "With a tried style you know beforehand how the system will behave.", "A white arch bridge with a gold keystone"],
+    ["With AI", "It pastes more and restructures less. The architecture stays yours.", "Extra glass arches stuck onto the bridge, and a brass key"]
+   ],
+   "reading": {
+    "title": "Architectural design",
+    "by": "Ian Sommerville, in Software Engineering, chapter 6",
+    "spine": "Software Engineering",
+    "short": "Sommerville",
+    "url": "https://software-engineering-book.com/",
+    "free": false,
+    "look": [
+     ["The decisions an architect makes", "6.1", ""],
+     ["One system, several views", "6.2", ""],
+     ["Patterns: layers, repository, client and server, pipe and filter", "6.3", ""],
+     ["What applications of one kind have in common", "6.4", ""]
+    ]
+   },
+   "more": [
+    [
+     "An Introduction to Software Architecture",
+     "https://www.cs.cmu.edu/afs/cs/project/able/ftp/intro_softarch/intro_softarch.pdf",
+     "Garlan and Shaw"
+    ],
+    ["Mars Climate Orbiter mishap report", "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf", "NASA"]
+   ],
+   "videos": [],
+   "exercises": [
+    ["s20", "One number for the whole design", "Count each class’s partners, then average."],
+    ["s21", "The same nine boxes, wired twice", "Judge by eye, then count."],
+    ["s25", "LCOM4: the class Kiosk", "Build the graph from the code."],
+    ["s26", "One class, three jobs", "One class with three jobs: split it."]
+   ]
+  },
+  {
+   "id": "patterns",
+   "kind": "lecture",
+   "tone": 1,
+   "rest": 0,
+   "n": 7,
+   "label": "Patterns",
+   "title": "Design patterns",
+   "dates": "5 November",
+   "month": "November",
+   "deck": "Lecture_07_Design_Patterns",
+   "ideas": [
+    ["A named answer", "The same problem keeps coming back, so its answer got a name.", "A brass star-shaped cutter and five equal wooden stars"],
+    ["How is it made?", "Singleton, Factory Method, Builder.", "A small press stamps out wooden stars"],
+    ["How does it fit together?", "Adapter, Facade, Decorator, Proxy.", "A star-shaped plug, an adapter plate and a square socket"],
+    ["Who does the work?", "Strategy, Observer, State.", "One red button wired to four brass bells"],
+    [
+     "With AI",
+     "The pattern’s name is the prompt, and the diagram is the specification.",
+     "A glowing glass cube on a drawing of a star, with wooden stars and a brass key"
+    ]
+   ],
+   "reading": {
+    "title": "Two papers on AI and design",
+    "by": "Cámara and others, 2023. Pandey and others, 2025",
+    "spine": "ChatGPT and UML. Design pattern recognition",
+    "short": "Cámara, Pandey",
+    "url": "https://link.springer.com/article/10.1007/s10270-023-01105-5",
+    "free": true,
+    "look": [
+     ["What ChatGPT got wrong in class diagrams", "ChatGPT and UML, p. 2", "https://link.springer.com/article/10.1007/s10270-023-01105-5"],
+     [
+      "What it does to associations, aggregations and compositions",
+      "ChatGPT and UML, p. 7, findings F9 to F11",
+      "https://link.springer.com/article/10.1007/s10270-023-01105-5"
+     ],
+     [
+      "The dialogue a correct model takes",
+      "ChatGPT and UML, pp. 7–8, findings F12, F17, F18",
+      "https://link.springer.com/article/10.1007/s10270-023-01105-5"
+     ],
+     ["Which models, which code, and the numbers", "Pattern recognition, p. 1", "https://doi.org/10.1007/s10664-025-10625-1"],
+     [
+      "Which patterns a model recognises, and the two it is least sure of",
+      "Pattern recognition, pp. 26–27",
+      "https://doi.org/10.1007/s10664-025-10625-1"
+     ],
+     ["What gave a Factory Method away, and what hid one", "Pattern recognition, pp. 32–33", "https://doi.org/10.1007/s10664-025-10625-1"]
+    ]
+   },
+   "more": [
+    ["Design Patterns in Dynamic Languages", "https://norvig.com/design-patterns/", "Peter Norvig"],
+    ["Design Patterns", "https://refactoring.guru/design-patterns", "Refactoring.Guru"]
+   ],
+   "videos": [],
+   "exercises": [
+    ["s08", "Singleton", "Java on the left, your Python on the right."],
+    ["s11", "Factory Method", "Java on the left, your Python on the right."],
+    ["s14", "Builder", "Java on the left, your Python on the right."],
+    ["s17", "Adapter", "Java on the left, your Python on the right."],
+    ["s20", "Facade", "Java on the left, your Python on the right."],
+    ["s23", "Decorator", "Java on the left, your Python on the right."],
+    ["s26", "Proxy", "Java on the left, your Python on the right."],
+    ["s29", "Strategy", "Java on the left, your Python on the right."],
+    ["s32", "Observer", "Java on the left, your Python on the right."],
+    ["s35", "State", "Java on the left, your Python on the right."]
+   ]
+  },
+  {
+   "id": "solid",
+   "kind": "lecture",
+   "tone": 2,
+   "rest": 0,
+   "n": 8,
+   "label": "SOLID",
+   "title": "SOLID",
+   "still": "The word SOLID in green wooden letters",
+   "dates": "10 November",
+   "deck": "Lecture_08_SOLID-Design",
+   "ideas": [
+    ["Single responsibility", "One class, one reason to change.", "The letter S, a plain screwdriver, and an overloaded pocket knife behind it"],
+    ["Open-closed", "Add a variant as a new class.", "The letter O, and a sealed box with a new part being plugged on top"],
+    ["Liskov substitution", "A subtype keeps every promise its parent makes.", "The letter L, and two cubes of the same size for one square hole"],
+    ["Interface segregation", "Small interfaces, one per kind of client.", "The letter I, and a panel with four small separate sockets"],
+    ["Dependency inversion", "Both sides depend on an abstraction.", "The letter D, and two blocks plugged into one brass plate between them"],
+    [
+     "With AI",
+     "Name the principle in the prompt. What comes back is right in syntax and thin in design.",
+     "The letters S O L I D as hollow glass shells, and a brass key"
+    ]
+   ],
+   "reading": {
+    "title": "The five principles, by their author",
+    "by": "Robert C. Martin, in Agile Software Development, chapters 7 to 12",
+    "spine": "Agile Software Development",
+    "short": "Martin",
+    "url": "https://www.informit.com/store/agile-software-development-principles-patterns-and-practices-9780135974445",
+    "free": false,
+    "look": [
+     ["What is agile design, and why does a design rot?", "Chapter 7", ""],
+     ["Single responsibility", "Chapter 8", "https://web.archive.org/web/20150905081024/http://www.objectmentor.com/resources/articles/srp.pdf"],
+     ["Open-closed", "Chapter 9", "https://web.archive.org/web/20150905081105/http://www.objectmentor.com/resources/articles/ocp.pdf"],
+     ["Liskov substitution", "Chapter 10", "https://web.archive.org/web/20150905081111/http://www.objectmentor.com/resources/articles/lsp.pdf"],
+     ["Dependency inversion", "Chapter 11", "https://web.archive.org/web/20110714224327/http://www.objectmentor.com/resources/articles/dip.pdf"],
+     ["Interface segregation", "Chapter 12", "https://web.archive.org/web/20150905081110/http://www.objectmentor.com/resources/articles/isp.pdf"]
+    ]
+   },
+   "more": [
+    [
+     "Design Principles and Design Patterns",
+     "https://staff.cs.utu.fi/~jounsmed/doos_06/material/DesignPrinciplesAndPatterns.pdf",
+     "Robert C. Martin"
+    ]
+   ],
+   "videos": [["SOLID Design Principles with Java Examples", "https://www.youtube.com/watch?v=HoA6aZPR5K0", "Geekific"]],
+   "exercises": [
+    ["s06", "Single responsibility", "Java on the left, your Python on the right."],
+    ["s08", "Open-closed", "Java on the left, your Python on the right."],
+    ["s10", "Liskov substitution", "Java on the left, your Python on the right."],
+    ["s12", "Interface segregation", "Java on the left, your Python on the right."],
+    ["s14", "Dependency inversion", "Java on the left, your Python on the right."]
+   ]
+  },
+  {
+   "id": "testing",
+   "kind": "lecture",
+   "tone": 3,
+   "rest": 1,
+   "n": 9,
+   "label": "Testing",
+   "title": "Testing",
+   "dates": "10 November",
+   "deck": "Lecture_09_Testing",
+   "ideas": [
+    ["Fault and failure", "A fault sits in the code. A failure is what the user sees.", "A cup with a fine crack, and a puddle around it"],
+    [
+     "Black box, white box",
+     "Test from the specification, then from the code. Each sees what the other misses.",
+     "A closed black box beside a glass box full of gears"
+    ],
+    [
+     "Four levels",
+     "Unit, integration, system, acceptance: from the programmer’s code out to the customer.",
+     "Four bowls nested one inside the other"
+    ],
+    ["Regression", "After every change, run the old tests again.", "A small hammer strikes a ring of brass bells, one after another"],
+    [
+     "With AI",
+     "What comes back looks finished. You decide what the right answer is.",
+     "A glowing glass cube beside a perfect cup, with a caliper and a brass key"
+    ]
+   ],
+   "reading": {
+    "title": "Testing",
+    "by": "Introduction to Software Engineering, a Wikibook",
+    "spine": "Introduction to Software Engineering",
+    "short": "Wikibooks",
+    "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing",
+    "free": true,
+    "look": [
+     [
+      "A defect, and the failure it causes",
+      "Defects and failures",
+      "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing#Defects_and_failures"
+     ],
+     [
+      "Verification and validation",
+      "",
+      "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing#Software_verification_and_validation"
+     ],
+     [
+      "White box, black box, grey box",
+      "The box approach",
+      "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing#The_box_approach"
+     ],
+     ["From unit to acceptance", "Testing levels", "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing#Testing_levels"],
+     ["Regression", "", "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Testing#Regression_testing"]
+    ]
+   },
+   "more": [["Test Pyramid", "https://martinfowler.com/bliki/TestPyramid.html", "Martin Fowler"]],
+   "videos": [
+    ["Unit vs Integration testing", "https://www.youtube.com/watch?v=uCxL7NGEohI", "Christopher Okhravi"],
+    ["History’s Worst Software Error", "https://www.youtube.com/watch?v=Ap0orGCiou8", "Kyle Hill"]
+   ],
+   "exercises": [["s05", "The late fee", "Two checks pass and the code is wrong. Add the one that finds it."]]
+  },
+  {
+   "id": "inputs",
+   "kind": "lecture",
+   "tone": 4,
+   "rest": 1,
+   "n": 10,
+   "label": "Test inputs",
+   "title": "Test inputs",
+   "dates": "12 November",
+   "deck": "Lecture_10_Testing-Inputs",
+   "ideas": [
+    [
+     "Too many",
+     "Testing every pair of 32-bit integers would take 584,000 years. So choose.",
+     "A huge heap of mixed coins in front of a coin sorter"
+    ],
+    ["Classes", "Inputs the program treats alike belong to one class.", "The sorter with its coins stacked by size in three tubes"],
+    ["Edges", "Faults gather at the boundaries.", "Two red coins balance exactly between the tubes"],
+    ["Bad input", "Good input should work. Bad input should be refused.", "Three refused things lie in a side tray"],
+    [
+     "With AI",
+     "It reads the edges off the code, and the specification may say something else.",
+     "A glowing glass cube on top of the sorter, and a brass key in front"
+    ]
+   ],
+   "reading": {
+    "title": "Graph Coverage",
+    "by": "Paul Ammann and Jeff Offutt, in Introduction to Software Testing, chapter 2",
+    "spine": "Introduction to Software Testing",
+    "short": "Ammann, Offutt",
+    "url": "https://doi.org/10.1017/CBO9780511809163",
+    "free": false,
+    "look": [
+     ["Paths through a graph", "2.1", ""],
+     ["Node, edge and prime path coverage", "2.2", ""],
+     ["From source code to its graph", "2.3", ""],
+     ["Graphs from designs, specifications and use cases", "2.4 to 2.6", ""]
+    ]
+   },
+   "more": [["A Complexity Measure", "https://web.archive.org/web/2023/http://www.literateprogramming.com/mccabe.pdf", "Thomas McCabe"]],
+   "videos": [["Boundary Value Analysis", "https://www.youtube.com/watch?v=DpDgaGP-jsQ", "Software Testing Mentor"]],
+   "exercises": [["s05", "One test per path", "Take the path nobody takes."]]
+  },
+  {
+   "id": "unit-testing",
+   "kind": "lecture",
+   "tone": 0,
+   "rest": 0,
+   "n": 11,
+   "label": "Unit testing",
+   "title": "Unit testing",
+   "dates": "12 November",
+   "deck": "Lecture_11_Unit-Testing",
+   "ideas": [
+    ["One unit", "One function, tested alone and fast.", "One gold gear on a test stand, taken out of a clockwork"],
+    ["Independent", "Tests run in any order and never rely on each other.", "Five gears, each on its own stand, none touching"],
+    ["Fixtures", "Every test starts from the same place and tidies up behind itself.", "A gear held in a small vice, with a brush and an oil can"],
+    ["One reason to fail", "Count the reasons a test can fail, and keep it to one.", "Four gears with a lamp each: three green, one red"],
+    [
+     "With AI",
+     "Write the assertion yourself. Let it write the scaffolding.",
+     "A glowing glass cube on a scaffold around the gear, with a gauge and a brass key"
+    ]
+   ],
+   "reading": {
+    "title": "How to write and report assertions in tests",
+    "by": "pytest documentation",
+    "spine": "pytest: assertions and fixtures",
+    "short": "pytest",
+    "url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+    "free": true,
+    "further": true,
+    "look": []
+   },
+   "more": [["How to use fixtures", "https://docs.pytest.org/en/stable/how-to/fixtures.html", "pytest"]],
+   "videos": [["How To Write Unit Tests in Python", "https://www.youtube.com/watch?v=YbpKMIUjvK8", "pixegami"]],
+   "exercises": [["s05", "Your first test", "Test the overdraft too."], ["s09", "A test with too many jobs", "Count the reasons this test can fail."]],
+   "work": {
+    "title": "Six unit tests of your own",
+    "what": "For six methods of your project that you would hate to see break.",
+    "links": [["pytest", "https://docs.pytest.org/en/stable/getting-started.html"], ["JUnit", "https://docs.junit.org/current/user-guide/"]],
+    "parts": [
+     [
+      "Get the tool to run",
+      ["One tool per team: pytest for Python, JUnit for Java.", "Start it before you write anything. “No tests ran” is the right answer."],
+      "pip install pytest\npytest"
+     ],
+     ["Pick six methods", ["Start with the code you know best, your own.", "Tell the others which six, so nobody does your work twice."], ""],
+     [
+      "One test, one promise",
+      ["The usual value, the edge, the wrong input: a test for each.", "Then break the method on purpose. Does a test turn red?"],
+      "def test_withdraw_leaves_the_rest():\n    a = Account(100)\n    assert a.withdraw(10) == 90"
+     ],
+     [
+      "Share them",
+      ["Put the tests on a branch and open a pull request. Green for everybody? Merge."],
+      "git switch -c tests-account\ngit add tests/\ngit commit -m \"Test what withdraw leaves and refuses\"\ngit push -u origin tests-account"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "coverage",
+   "kind": "lecture",
+   "tone": 1,
+   "rest": 3,
+   "n": 12,
+   "label": "Coverage",
+   "title": "Test coverage",
+   "dates": "12 November",
+   "deck": "Lecture_12_Test-Coverage",
+   "ideas": [
+    ["A fraction", "The share of the code the tests ran.", "A board of 25 tiles, some painted green and some bare"],
+    [
+     "Which criterion?",
+     "Statement, branch, path: each gives another number for the same tests.",
+     "Three glass cylinders filled to different heights"
+    ],
+    ["A graph", "Draw the code as a graph, and choosing tests becomes counting paths.", "A board of pegs with a cord laid along one path"],
+    ["A floor", "Every line ran. Nobody checked the answers.", "All 25 tiles are painted, and one of them is cracked"],
+    [
+     "With AI",
+     "A generated suite arrives green. Keep the verdict yourself.",
+     "Every tile glows except the cracked one, and a magnifying glass and a brass key lie on the board"
+    ]
+   ],
+   "reading": {
+    "title": "Coverage.py",
+    "by": "Ned Batchelder",
+    "spine": "Coverage.py",
+    "short": "Batchelder",
+    "url": "https://coverage.readthedocs.io/en/latest/",
+    "free": true,
+    "further": true,
+    "look": []
+   },
+   "more": [],
+   "videos": [["Coverage is Not Strongly Correlated with Test Suite Effectiveness", "https://www.youtube.com/watch?v=sAfROROGujU", "GTAC 2015"]],
+   "exercises": [["s08", "The criteria on a real graph", "Find the edge that no path covers."]]
+  },
+  {
+   "id": "sprint-2",
+   "kind": "project",
+   "rest": 3,
+   "label": "Sprint 2",
+   "title": "Sprint 2 demos",
+   "dates": "17 and 19 November",
+   "text": "Nobody pushes to main. A teammate reviews every pull request first.",
+   "alt": "A boat waits in front of a lock gate beside a magnifying glass"
+  },
+  {
+   "id": "tdd",
+   "kind": "lecture",
+   "tone": 2,
+   "rest": 1,
+   "n": 13,
+   "label": "TDD",
+   "title": "Test-driven development",
+   "dates": "24 November",
+   "deck": "Lecture_13_TDD",
+   "ideas": [
+    ["Red", "Write a test for behaviour that doesn’t exist yet. Watch it fail.", "A signal shows red beside an empty stand"],
+    ["Green", "Just enough code to make it pass.", "The signal shows green, and a rough block sits on the stand"],
+    ["Refactor", "Clean up while the tests stay green.", "Still green, and the block is now a polished gold cube"],
+    ["Repeat", "One test at a time.", "A turntable with a red lamp, a green lamp and the gold cube"],
+    ["With AI", "You write the assertions. It writes the code.", "A glowing glass cube beside the stand, and a brass key on the signal"]
+   ],
+   "reading": {
+    "title": "Test Driven Development",
+    "by": "Martin Fowler",
+    "spine": "Test Driven Development",
+    "short": "Fowler",
+    "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+    "free": true,
+    "further": true,
+    "look": []
+   },
+   "more": [],
+   "videos": [["TDD, Where Did It All Go Wrong", "https://www.youtube.com/watch?v=EZ05e7EMOLM", "Ian Cooper"]],
+   "exercises": [["s04", "Red first, then green", "Write only what makes the failing test pass."]]
+  },
+  {
+   "id": "static-analysis",
+   "kind": "lecture",
+   "tone": 3,
+   "rest": 3,
+   "n": 14,
+   "label": "Static analysis",
+   "title": "Static analysis",
+   "dates": "24 November",
+   "deck": "Lecture_14_Static-Analysis",
+   "ideas": [
+    ["Read, don’t run", "The tool checks every path without running the program.", "A scanner shows the gears inside a closed suitcase"],
+    ["No perfect tool", "Sound, complete, always finishing: every analyser gives one up.", "Three lamps on a triangle, and only two of them are lit"],
+    [
+     "Follow the data",
+     "Track what a stranger typed until it reaches somewhere dangerous.",
+     "Red liquid runs through glass pipes all the way to a tap"
+    ],
+    ["Clean it on the way", "A sanitizer protects one destination.", "A filter in the middle of the pipes, and the liquid below it is clear"],
+    [
+     "With AI",
+     "The analyser gives the guarantee. The model helps sort the alarms.",
+     "A glowing glass cube between a tray full of bells and one with only two red ones, beside a brass key"
+    ]
+   ],
+   "reading": {
+    "title": "About data flow analysis",
+    "by": "CodeQL documentation",
+    "spine": "About data flow analysis",
+    "short": "CodeQL",
+    "url": "https://codeql.github.com/docs/writing-codeql-queries/about-data-flow-analysis/",
+    "free": true,
+    "further": true,
+    "look": []
+   },
+   "more": [],
+   "videos": [["Is your code tainted?", "https://www.youtube.com/watch?v=VQkFhrXvRbw", "Mark Shannon"]],
+   "exercises": [["s08", "Make the taint follow a copy", "The checker misses a flow. Fix its rule."]]
+  },
+  {
+   "id": "dynamic-analysis",
+   "kind": "lecture",
+   "tone": 4,
+   "rest": 0,
+   "n": 15,
+   "label": "Dynamic analysis",
+   "title": "Dynamic analysis",
+   "dates": "24 November",
+   "deck": "Lecture_15_Dynamic-Analysis",
+   "ideas": [
+    ["Run it and watch", "Debugger, profiler and sanitizer all work while the program runs.", "A toy steam engine runs, with a gauge on top"],
+    ["Trace", "The record of what ran, in order.", "A paper strip with a red line runs out of the engine"],
+    ["Slice", "Keep only the statements that could have changed this value.", "Most of the engine is see-through; only a few parts stay solid"],
+    ["Catch it there", "A sanitizer stops on the line that caused the error.", "A red brake grips the flywheel at a broken spoke"],
+    [
+     "With AI",
+     "It writes the harness. Only you can say that a crash is real.",
+     "A glowing glass cube on a test frame around the engine, and a brass key"
+    ]
+   ],
+   "reading": {
+    "title": "AddressSanitizer",
+    "by": "Clang documentation",
+    "spine": "AddressSanitizer",
+    "short": "Clang",
+    "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+    "free": true,
+    "further": true,
+    "look": []
+   },
+   "more": [],
+   "videos": [["Find memory errors quickly", "https://www.youtube.com/watch?v=tEbV21aPSKw", "Jacob Sorber"]],
+   "exercises": [["s05", "Trace it yourself", "One line never ran. Add a call so every line does."]]
+  },
+  {
+   "id": "debugging",
+   "kind": "lecture",
+   "tone": 0,
+   "rest": 0,
+   "n": 16,
+   "label": "Debugging",
+   "title": "Debugging",
+   "dates": "1 December",
+   "month": "December",
+   "deck": "Lecture_16_Debugging",
+   "ideas": [
+    [
+     "Failure first",
+     "The crash shows the symptom. The fault is upstream.",
+     "A row of toppled dominoes, the first one red, the last one against a bell"
+    ],
+    ["Prove it", "Guess a cause, then prove it before changing anything.", "A magnifying glass over the red domino"],
+    ["Halve", "Check halfway. The bug is in one half. Halve again.", "A brass bar divides the row, and one half has turned to glass"],
+    ["Keep the check", "Leave the assertion in.", "A brass block stops the chain, and the dominoes after it still stand"],
+    ["With AI", "The assistant proposes. The proof is still yours.", "A glowing glass cube lights one domino, and a brass key leans on the red one"]
+   ],
+   "reading": {
+    "title": "Introduction to Debugging",
+    "by": "Andreas Zeller, in The Debugging Book",
+    "spine": "The Debugging Book",
+    "short": "Zeller",
+    "url": "https://www.debuggingbook.org/html/Intro_Debugging.html",
+    "free": true,
+    "look": [
+     [
+      "The defect in the code, and the failure the user sees",
+      "From Defect to Failure, the last two paragraphs",
+      "https://www.debuggingbook.org/html/Intro_Debugging.html#From-Defect-to-Failure"
+     ],
+     [
+      "Hypothesis, prediction, experiment: from a guess to a cause",
+      "The Scientific Method, the five steps",
+      "https://www.debuggingbook.org/html/Intro_Debugging.html#The-Scientific-Method"
+     ]
+    ]
+   },
+   "more": [],
+   "videos": [["Introduction to Debugging", "https://www.youtube.com/watch?v=bCHRCehDOq0&t=1369s", "Andreas Zeller"]],
+   "exercises": [["s05", "Halve it yourself", "Assert halfway, halve again, then fix the stage."]]
+  },
+  {
+   "id": "code-review",
+   "kind": "lecture",
+   "tone": 1,
+   "rest": 0,
+   "n": 17,
+   "label": "Code review",
+   "title": "Code review",
+   "dates": "1 December",
+   "deck": "Lecture_17_Code-Review",
+   "ideas": [
+    ["A second reader", "Another reader has other blind spots.", "Two magnifying glasses overlap over a card with ruled lines"],
+    ["From meeting to tool", "The formal meeting went away. The reading stayed.", "An empty meeting table behind, a magnifying glass in front"],
+    ["Small and slow", "Small changes, read slowly, with the author’s notes first.", "A short strip of card under the glass, beside an hourglass"],
+    ["No blame", "Review the code, and never rank people by it.", "A toppled winners’ podium behind the magnifying glass"],
+    ["With AI", "The tool reads the diff. You read the change.", "A glowing glass cube on one line, and the magnifying glass over the whole card"]
+   ],
+   "reading": {
+    "title": "Best Practices for Code Review",
+    "by": "SmartBear. A company page: read it as practice, not research",
+    "spine": "Best Practices for Code Review",
+    "short": "SmartBear",
+    "url": "https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/",
+    "free": true,
+    "look": [
+     [
+      "How much code",
+      "Practice 1",
+      "https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/#review-fewer-than-400-lines-of-code-at-a-time"
+     ],
+     [
+      "How fast",
+      "Practice 2",
+      "https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/#take-your-time-inspection-rates-should-under-500-loc-per-hour"
+     ],
+     [
+      "For how long",
+      "Practice 3",
+      "https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/#do-not-review-for-more-than-60-minutes-at-a-time"
+     ],
+     [
+      "As many bugs as a formal inspection, without the meeting",
+      "Practice 10",
+      "https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/#practice-lightweight-code-reviews"
+     ]
+    ]
+   },
+   "more": [],
+   "videos": [
+    ["Code Review Best Practices", "https://www.youtube.com/watch?v=a9_0UUUNt-Y&t=859s", "JetBrains"],
+    ["How to Do Code Reviews Like a Human", "https://www.youtube.com/watch?v=0t4_MfHgb_A", "PyGotham 2018"]
+   ],
+   "exercises": [["s02", "Find the three defects", "Three functions, three review comments."]],
+   "work": {
+    "title": "Review a teammate’s change",
+    "what": "One pull request of your own, and one that you review.",
+    "links": [
+     [
+      "How to comment on a pull request",
+      "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/commenting-on-a-pull-request"
+     ]
+    ],
+    "parts": [
+     [
+      "The ring",
+      ["Each member reviews the next one’s pull request, and the last reviews the first.", "Everyone reviews once and is reviewed once."],
+      ""
+     ],
+     [
+      "As the author",
+      [
+       "Keep it between 100 and 400 changed lines.",
+       "Say what it does, which file to read first and how you tested it. Mark the lines where a reviewer will ask why.",
+       "Get the build green before you ask anyone to read."
+      ],
+      ""
+     ],
+     [
+      "As the reviewer",
+      [
+       "Read the description first, then the code, slowly, for an hour at most.",
+       "Write at least eight comments, each on its line: what is wrong, why it matters, what to do.",
+       "Ask at least one security question."
+      ],
+      ""
+     ],
+     [
+      "Past the green check",
+      [
+       "A green check says that the tests pass. It doesn’t say that the change is right, or that the right tests exist.",
+       "The tool reads the diff. You read the change."
+      ],
+      ""
+     ],
+     ["Close it", ["Ask for changes. Open each fix and confirm it.", "Approve when every thread is resolved and the check is green."], ""]
+    ]
+   }
+  },
+  {
+   "id": "security",
+   "kind": "lecture",
+   "tone": 2,
+   "rest": 0,
+   "n": 18,
+   "label": "Security",
+   "title": "Software security",
+   "dates": "1 December",
+   "deck": "Lecture_18_Software-Security",
+   "ideas": [
+    ["What must not happen", "Security is what does not happen.", "A round vault, closed"],
+    ["Who are you?", "Identify, prove it, check what you may do, record it.", "A card, a key, a padlock and a book in front of the vault"],
+    ["Injection", "Input is data. Keep it away from the commands.", "A wire grows out of an envelope and hooks onto the vault’s handle"],
+    ["On the server", "Check every input there.", "The vault is open, and behind its door is a second, locked one"],
+    ["With AI", "Access control and injection are what generated code breaks most.", "The vault’s door is glowing glass with a crack in it"]
+   ],
+   "reading": {
+    "title": "The Protection of Information in Computer Systems",
+    "by": "Jerome H. Saltzer and Michael D. Schroeder, 1975",
+    "spine": "The Protection of Information in Computer Systems",
+    "short": "Saltzer, Schroeder",
+    "url": "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html",
+    "free": true,
+    "look": [
+     [
+      "Why no test can prove that nothing bad will happen",
+      "Design Principles, the opening",
+      "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html#:~:text=Whatever%20the%20level%20of%20functionality"
+     ],
+     [
+      "Deny by default",
+      "b) Fail-safe defaults",
+      "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html#:~:text=Fail%2Dsafe%20defaults"
+     ],
+     [
+      "Check every access",
+      "c) Complete mediation",
+      "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html#:~:text=Complete%20mediation"
+     ],
+     ["Keep the secret in the key", "d) Open design", "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html#:~:text=Open%20design"]
+    ]
+   },
+   "more": [],
+   "videos": [
+    ["Confidentiality, Integrity, and Availability", "https://www.youtube.com/watch?v=EqNe55IzjAw&t=21s", "IBM Technology"],
+    ["What is the CIA Triad", "https://www.youtube.com/watch?v=kPPFNrlN3zo", "IBM Technology"]
+   ],
+   "exercises": [["s04", "Close the injection", "Send the name and the password as parameters."]]
+  },
+  {
+   "id": "integration",
+   "kind": "lecture",
+   "tone": 3,
+   "rest": 2,
+   "n": 19,
+   "label": "Integration",
+   "title": "Continuous integration",
+   "dates": "1 December",
+   "deck": "Lecture_19_Continuous-Integration",
+   "ideas": [
+    ["Big bang", "Everyone works alone for weeks, then combines everything at once.", "Five big parts crashed together in a heap"],
+    ["Small doses", "Merge every day, and each problem is minutes old.", "A conveyor belt brings small parts one by one to a tower"],
+    ["The loop", "Every push builds, tests and reports.", "A round conveyor with a hammer, a gauge and a bell"],
+    ["Red build", "One failed test stops the line, and everyone sees it.", "The conveyor has stopped, and a tall red lamp is lit"],
+    ["With AI", "The machine verifies. You choose what it verifies.", "A glowing glass cube in the test station, and a brass key in the control box"]
+   ],
+   "reading": {
+    "title": "Continuous Integration",
+    "by": "Martin Fowler, revised 2024",
+    "spine": "Continuous Integration",
+    "short": "Fowler",
+    "url": "https://martinfowler.com/articles/continuousIntegration.html",
+    "free": true,
+    "look": [
+     [
+      "What a red build asks of the whole team",
+      "Fix Broken Builds Immediately, the first paragraph",
+      "https://martinfowler.com/articles/continuousIntegration.html#FixBrokenBuildsImmediately"
+     ],
+     [
+      "Why going back beats debugging on the mainline",
+      "The paragraph on reverting the latest commit",
+      "https://martinfowler.com/articles/continuousIntegration.html#FixBrokenBuildsImmediately"
+     ]
+    ]
+   },
+   "more": [],
+   "videos": [["What is Continuous Integration?", "https://www.youtube.com/watch?v=1er2cjUq1UI&t=233s", "IBM Technology"]],
+   "exercises": [["s04", "Run the loop yourself", "A build fails. Find out why, and make it green."]]
+  },
+  {
+   "id": "devops",
+   "kind": "lecture",
+   "tone": 4,
+   "rest": 1,
+   "n": 20,
+   "label": "DevOps",
+   "title": "DevOps",
+   "dates": "1 December",
+   "deck": "Lecture_20_DevOps",
+   "ideas": [
+    ["The wall", "Two teams with opposite goals, and a wall between them.", "A parcel flies over a wall between two workshops"],
+    [
+     "One loop",
+     "Plan, code, build, test, release, deploy, operate, monitor, and round again.",
+     "A racing car on a track shaped like a figure eight"
+    ],
+    ["Roll back", "Ship a small change, watch it, and take it back if errors climb.", "The car has gone back, and a barrier closes the track ahead"],
+    ["With AI", "AI amplifies your loop. Measure it, because feelings lie.", "A glowing glass cube on wheels on the track, beside a speed gauge"]
+   ],
+   "reading": {
+    "title": "What is DevOps?",
+    "by": "Amazon Web Services. A company page",
+    "spine": "What is DevOps?",
+    "short": "AWS",
+    "url": "https://aws.amazon.com/devops/what-is-devops/",
+    "free": true,
+    "look": [
+     [
+      "What happens to the wall between the two teams",
+      "DevOps Model Defined",
+      "https://aws.amazon.com/devops/what-is-devops/#:~:text=DevOps%20is%20the%20combination"
+     ],
+     [
+      "Who owns a change, from commit to production",
+      "DevOps Cultural Philosophy",
+      "https://aws.amazon.com/devops/what-is-devops/#:~:text=Transitioning%20to%20DevOps%20requires"
+     ]
+    ]
+   },
+   "more": [],
+   "videos": [["What is DevOps? REALLY understand it", "https://www.youtube.com/watch?v=0yWAtQ6wYNM&t=474s", "TechWorld with Nana"]],
+   "exercises": [["s04", "Deploy, watch, roll back", "Errors climb. Roll back, or roll forward?"]]
+  },
+  {
+   "id": "change",
+   "kind": "lecture",
+   "tone": 0,
+   "rest": 0,
+   "n": 21,
+   "label": "Change",
+   "title": "Software change",
+   "dates": "3 December",
+   "deck": "Lecture_21_Software-Change",
+   "ideas": [
+    ["Most of the job", "Most software work is changing what already exists.", "A large old clockwork with a tiny toolbox in front"],
+    ["Find the place", "Search, read, search again, until you know the one right spot.", "A small hammer rests on exactly one screw"],
+    ["Follow the structure", "No luck? Walk down the dependencies.", "A red thread runs from gear to gear to one deep inside"],
+    ["Make the change", "Find, size, reshape, write, clean, verify, close.", "A red gear lies in front, and a new gold one is in its place"],
+    ["With AI", "The tool proposes the place. You judge.", "A glowing glass cube lights one gear, and a brass key hangs on another"]
+   ],
+   "reading": {
+    "title": "Demystifying LLM-Based Software Engineering Agents",
+    "by": "Xia and others, 2025",
+    "spine": "LLM-Based Software Engineering Agents",
+    "short": "Xia",
+    "url": "https://arxiv.org/pdf/2407.01489v2#page=6",
+    "free": true,
+    "look": [
+     [
+      "From files to functions to lines: a tool finds the place first",
+      "Page 6, section 3.1, Localization",
+      "https://arxiv.org/pdf/2407.01489v2#page=6"
+     ],
+     ["Which of the seven phases its three steps leave out", "Localization, repair, validation", "https://arxiv.org/pdf/2407.01489v2#page=6"]
+    ]
+   },
+   "more": [],
+   "videos": [["Working Effectively with Legacy Code", "https://www.youtube.com/watch?v=P_6eDL1aqtA&t=164s", "GOTO 2023"]],
+   "exercises": [["s05", "Grep it yourself", "Search, read, search again, until you know the one right spot."]]
+  },
+  {
+   "id": "impact",
+   "kind": "lecture",
+   "tone": 1,
+   "rest": 0,
+   "n": 22,
+   "label": "Impact",
+   "title": "Impact analysis",
+   "dates": "3 December",
+   "deck": "Lecture_22_Impact-Analysis",
+   "ideas": [
+    ["The graph", "Classes are the points, their interactions the lines.", "A round board of pegs joined by cords"],
+    ["The ripple", "A changed class puts its neighbours in question.", "The middle peg is red, and rings spread from it"],
+    ["The walk", "Inspect each one. Some change, some stop the ripple.", "A magnifying glass over one of three red neighbours"],
+    ["An estimate", "A prediction of what will change.", "A brass hoop around the red pegs"],
+    [
+     "With AI",
+     "The computer walks the graph. The verdict is yours.",
+     "A glowing glass cube travels along a cord, and a brass key lies by the red peg"
+    ]
+   ],
+   "reading": {
+    "title": "Hybrid Source Code Change Impact Analysis",
+    "by": "Stengg, Macho and Pinzger, 2026",
+    "spine": "Hybrid Change Impact Analysis",
+    "short": "Stengg",
+    "url": "https://arxiv.org/pdf/2611.10958v1#page=1",
+    "free": true,
+    "look": [
+     ["The code you mean to change, and the code it affects", "Page 1, Introduction", "https://arxiv.org/pdf/2611.10958v1#page=1"],
+     ["Why the second set is the harder one to find", "Page 1, Introduction", "https://arxiv.org/pdf/2611.10958v1#page=1"]
+    ]
+   },
+   "more": [],
+   "videos": [["Impact Analysis", "https://www.youtube.com/watch?v=FckiWBFUfq8&t=794s", "Chris Mills"]],
+   "exercises": [["s05", "Walk it yourself", "Mark the classes, hop by hop."]]
+  },
+  {
+   "id": "refactoring",
+   "kind": "lecture",
+   "tone": 2,
+   "rest": 1,
+   "n": 23,
+   "label": "Refactoring",
+   "title": "Refactoring",
+   "dates": "3 December",
+   "deck": "Lecture_23_Refactoring",
+   "ideas": [
+    ["One hat at a time", "Restructure, or add a feature. Never both in one commit.", "Two hats on two stands"],
+    ["Smells", "Duplicated code, long methods, tangled classes: names for what feels wrong.", "A box crammed with blocks and a tangled cord"],
+    ["The catalogue", "Rename, extract, name the number: small steps with known names.", "Six small tools, each in its own place"],
+    ["Test before and after", "Run the tests, change the shape, run them again.", "The same blocks packed neatly, with a green lamp on each side"],
+    ["With AI", "It pastes more than it moves. Only a test says it was a refactoring.", "Extra glass copies piled on the tidy box, and a brass key"]
+   ],
+   "reading": {
+    "title": "LLMs in Automated Software Refactoring",
+    "by": "Liu and others, 2024",
+    "spine": "LLMs in Automated Software Refactoring",
+    "short": "Liu",
+    "url": "https://arxiv.org/pdf/2411.04444v1#page=4",
+    "free": true,
+    "look": [
+     ["What a model could do for refactoring", "Page 4, on RQ2-1", "https://arxiv.org/pdf/2411.04444v1#page=4"],
+     ["What made a suggested change unsafe, and what catches it", "Page 19, section 4.2", "https://arxiv.org/pdf/2411.04444v1#page=19"]
+    ]
+   },
+   "more": [["Catalog of Refactorings", "https://refactoring.com/catalog/", "Martin Fowler"]],
+   "videos": [
+    ["Safe Refactoring Steps", "https://www.youtube.com/watch?v=immGpH8Sgow&t=1s", "Emily Bache"],
+    ["3 Ideas on Refactoring", "https://www.youtube.com/watch?v=u8Da6k5IKPI", "Christopher Okhravi"]
+   ],
+   "exercises": [["s06", "One rule, two owners", "Three lines live twice. Put them in one function."]]
+  },
+  {
+   "id": "responsibility",
+   "kind": "lecture",
+   "tone": 3,
+   "rest": 1,
+   "n": 24,
+   "label": "Responsibility",
+   "title": "Professional responsibility",
+   "dates": "8 December",
+   "deck": "Lecture_24_Professional-Responsibility",
+   "ideas": [
+    ["Trust", "Slow to grow, gone in a day.", "A balance: one red marble outweighs a tall stack of discs"],
+    [
+     "A mistake, or a choice?",
+     "Therac-25, Ariane 5, Volkswagen, Cambridge Analytica: four cases to judge.",
+     "A balance with a hospital lamp, a rocket, a car and a stack of cards"
+    ],
+    ["Cite it", "Not yours? Name the source.", "Two equal blocks on the balance, and only one has a tag"],
+    ["Two questions", "Is it credited, and is it permitted?", "A paper tag and a red seal in balance"],
+    ["With AI", "The typist changed. The obligations did not.", "A glowing glass cube and a brass key in balance"]
+   ],
+   "reading": {
+    "title": "Five passages on responsibility",
+    "by": "A code of ethics, an accident, a study, a court and a news report",
+    "spine": "Five passages on responsibility",
+    "short": "Five sources",
+    "url": "https://www.computer.org/education/code-of-ethics",
+    "free": true,
+    "look": [
+     [
+      "Why the public comes first",
+      "IEEE-CS and ACM, Code of Ethics: the preamble and clauses 1.01 to 1.08",
+      "https://www.computer.org/education/code-of-ethics"
+     ],
+     [
+      "Four causes of an accident, and what was removed because software was trusted",
+      "Leveson and Turner, The Therac-25 Accidents, parts IV and V",
+      "https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_4.html#:~:text=Lessons%20learned"
+     ],
+     ["Why a licence travels with code", "Xu and others, LiCoEval, pp. 1–2 and 11", "https://arxiv.org/pdf/2408.02487v3"],
+     [
+      "What Copilot was alleged to do",
+      "Doe v. GitHub, Ninth Circuit, 2026, pp. 3 and 5–7",
+      "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/09/16/24-7700.pdf#page=3"
+     ],
+     [
+      "An agent wipes a database. Whom do you hold to the code?",
+      "eWeek, 24 July 2025",
+      "https://www.eweek.com/news/replit-ai-coding-assistant-failure/"
+     ]
+    ]
+   },
+   "more": [["The Therac-25 Accidents", "https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_1.html", "Leveson and Turner"]],
+   "videos": [
+    ["The Code of Ethics, explained", "https://www.youtube.com/watch?v=OgZq59CVjTA&t=132s", "The Programming Professor"],
+    ["When Software Kills: Fatal Bugs in the Therac-25", "https://www.youtube.com/watch?v=UXt5SG0qlR0", "Dave’s Garage"]
+   ],
+   "exercises": [
+    ["s07", "Does it need a source?", "Is it yours? Would this reader check?"],
+    ["s10", "Name the term", "Open access, fair use, public domain: which is it?"],
+    ["s13", "Which type is it?", "Four copies: name the type first."],
+    ["s16", "Four cases", "Is it credited, and is it permitted?"]
+   ]
+  },
+  {
+   "id": "final-demos",
+   "kind": "project",
+   "rest": 2,
+   "label": "Final demos",
+   "title": "Final demos",
+   "dates": "10 and 15 December",
+   "text": "Three sprints of three to four weeks, and one finished product per team.",
+   "alt": "Boats sail along a river under three gold arches"
+  }
+ ]
+}

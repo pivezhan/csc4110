@@ -1,0 +1,5 @@
+# drafts show teams that have not all agreed yet
+drafts/
+docs/draft*
+__pycache__/
+.DS_Store
