@@ -11,10 +11,10 @@ does; this file only names them and binds them to this project.
 
 | Field | Value |
 |---|---|
-| Run | 10: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
+| Run | 11: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
 | Increment | the first of these that is answered: T-2 (the owner wants something else changed), T-3 (G-DATA, the names), T-1.1 (G-CI) |
-| Entry state | `main` builds and passes every test by hand at 1.12.1, no workflow run yet; production: 1.12.1 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
-| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.12.1 after G-RELEASE |
+| Entry state | `main` builds and passes every test by hand at 1.12.2, no workflow run yet; production: 1.12.2 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
+| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.12.2 after G-RELEASE |
 | Human gates to put before the owner at the start of the run | G-ARCH, G-CI, G-RELEASE, G-DATA, G-LICENCE |
 | Stop when | the increment's rows are complete in `devops/STATE.md` or every gap is written with its reason; then P-LOG |
 
@@ -32,6 +32,7 @@ Previous runs:
 | 7 | T-2.10 to T-2.12: a click beside what lies open closes it, every project shows its words, version 1.7.0 | plan.md X008 |
 | 8 | T-2.13, T-2.14: the later lectures name what they build on, version 1.7.1; the words of five drawings have room in their boxes, version 1.7.2 | plan.md X009 |
 | 9 | T-2.15 to T-2.22: words, examples and drawings of this page's own, a board game to play, sentences that play their part, phones, fresh readers for everything, versions 1.8.0 to 1.12.1; the older versions are out of the public history | plan.md X010 |
+| 10 | T-2.23: no weights and no letter scale in Lecture 0, version 1.12.2 | plan.md X011 |
 
 ---
 

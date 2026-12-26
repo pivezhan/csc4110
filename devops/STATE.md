@@ -10,10 +10,10 @@ The public history begins with version 1.12.1. A commit that a row of runs 0 to 
 
 | Field | Value |
 |---|---|
-| Run | 10: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
+| Run | 11: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
 | Increment | the first of these that is answered: T-2 (the owner wants something else changed), T-3 (G-DATA, the names), T-1.1 (G-CI) |
-| Entry state | `main` builds and passes every test by hand at 1.12.1, no workflow run yet; production: 1.12.1 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
-| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.12.1 after G-RELEASE |
+| Entry state | `main` builds and passes every test by hand at 1.12.2, no workflow run yet; production: 1.12.2 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
+| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.12.2 after G-RELEASE |
 | Human gates to put before the owner at the start of the run | G-ARCH, G-CI, G-RELEASE, G-DATA, G-LICENCE |
 | Stop when | the increment's rows are complete in `devops/STATE.md` or every gap is written with its reason; then P-LOG |
 
@@ -31,6 +31,7 @@ Previous runs:
 | 7 | T-2.10 to T-2.12: a click beside what lies open closes it, every project shows its words, version 1.7.0 | plan.md X008 |
 | 8 | T-2.13, T-2.14: the later lectures name what they build on, version 1.7.1; the words of five drawings have room in their boxes, version 1.7.2 | plan.md X009 |
 | 9 | T-2.15 to T-2.22: words, examples and drawings of this page's own, a board game to play, sentences that play their part, phones, fresh readers for everything, versions 1.8.0 to 1.12.1; the older versions are out of the public history | plan.md X010 |
+| 10 | T-2.23: no weights and no letter scale in Lecture 0, version 1.12.2 | plan.md X011 |
 
 ## Traceability matrix (one row per requirement in scope; P-LOG refuses to close with an empty, unexplained cell)
 
@@ -119,6 +120,12 @@ Run 9, T-2.15 to T-2.22.
 | R-21 | words, examples and drawings of its own | E-1-018 | `src/lectures/`; `src/course.json`; `devops/` | E-3-015 | E-2-032, E-2-033, E-2-034, E-2-036 | E-5-014 | E-6-022 | E-7-014 | E-8-016 |
 | R-22 | a click on a sentence or an arrow plays its part | E-1-018 | `docs/lectures/lib/deck.js` replay; `docs/lectures/lib/scenes.js` board | E-3-015 | E-4-050, E-4-053, E-4-054 | E-5-014 | E-6-022, E-6-023 | E-7-014 | E-8-017 |
 
+Run 10, T-2.23.
+
+| R-id | Requirement (short) | 1 Design element | 2 Code (path) | 3 Build (run) | 4 Tests (ids, inputs, coverage) | 5 Release (tag) | 6 Deploy (env, run) | 7 Runbook entry | 8 Monitor signal |
+|---|---|---|---|---|---|---|---|---|---|
+| R-08 | no weights and no letter scale | E-1-019 | `src/lectures/Lecture_00_Course-Introduction_interactive.qmd` | E-3-016 | E-2-038, E-4-057 | E-5-015 | E-6-024 | E-7-015 | gap: a visitor is not counted; the owner looks |
+
 A cell holds evidence ids (`E-4-003`), not prose. A cell that cannot be filled holds `gap: <reason>`.
 
 ## Evidence table (format: `templates/evidence.md`)
@@ -146,6 +153,7 @@ belong to the private history of the project. The public history starts with ver
 | E-1-016 | P-01 to P-06 | R-20 | `plan.md` THE REQUIREMENTS | R-20 is new, one sentence with one "shall" and its acceptance test A-20 | 975ef84 | 2026-12-25 | pass |
 | E-1-017 | P-17, P-21 | R-02, R-03, R-20 | `README.md`, both drawings, as GitHub shows them | the new message from the page to a lecture is drawn: close the list or the enlarged picture. In the first drawing, GitHub's own buttons lay on the name of a file; it runs from top to bottom now | 975ef84 | 2026-12-25 | fixed when this run was closed |
 | E-1-018 | P-01 to P-06 | R-21 to R-23 | `plan.md` THE REQUIREMENTS | R-21, R-22 and R-23 are new, each one sentence with one "shall" and its acceptance test | 1.12.0 | 2026-12-26 | pass |
+| E-1-019 | P-01 to P-06 | R-08 | `plan.md` THE REQUIREMENTS | R-08 names the grading scale, and A-08 says how to look for one | 1.12.2 | 2026-12-26 | pass |
 | E-2-001 | C-01, C-14 | - | `plan.md` RULES THAT BIND | the first import went straight to `main`; a branch and a pull request from run 2 on | - | 2026-12-23 | n/a (first import) |
 | E-2-002 | C-02 | all | `git log --oneline` | 26 commits up to ee65783, each with one purpose, subject in the imperative | ee65783 | 2026-12-23 | pass |
 | E-2-003 | C-03 | R-08, R-15 | `git ls-files \| grep -c draft`; every text file searched for names of students; `tools/check.py` test_drafts_and_secrets_are_not_in_git | 0 drafts; 128 files, 0 lines with a name; ok | ee65783 | 2026-12-23 | pass |
@@ -183,6 +191,7 @@ belong to the private history of the project. The public history starts with ver
 | E-2-035 | C-03, C-09, C-10 | R-08, R-15 | every changed text file against the class rosters (outside this repository, prints no name); the search for keys and addresses in all files; `ruff check`, `ruff format --check` | 0 lines with a name; no key; 0 findings | 1.12.0 | 2026-12-26 | pass |
 | E-2-036 | C-03 | R-21 | every file of every commit of the public history | one commit, 632 files; no run of four words from the earlier course but the official texts, quotations and terms of E-2-032; no name, no key; the only address of the author is the one that GitHub gives | 1.12.1 | 2026-12-26 | pass |
 | E-2-037 | C-15 to C-21 | all | 16 fresh sessions, none of which had worked on the page: every slide on a computer and on a phone, its facts at their sources, the player, the game and the home page as visitors, every text of this repository, 632 outside addresses, and the list of requirements | every slide, 1,508 steps, 632 outside addresses (none dead, 13 that led elsewhere), 99 videos, 33 window sizes; 25 of 33 requirements and wishes met outright; what was wrong is repaired in 1.12.0, except what waits for the owner | 1.12.0 | 2026-12-26 | pass |
+| E-2-038 | C-03 | R-08 | by hand: every word, description and caption of the 441 slides, searched for weights, points, shares of the grade and letters | only Lecture 0 had them, on two slides of their own and in four more; none is left. The house rules on exams, cheating and withdrawal stay | 1.12.2 | 2026-12-26 | pass |
 | E-3-001 | B-01, B-02 | all | `git clone https://github.com/pivezhan/csc4110.git`; `python3 tools/build.py`; `git diff --exit-code -- docs` | "25 lectures, 443 slides, 5.8 MB"; no difference; 0.1 s | ee65783 | 2026-12-23 | pass |
 | E-3-002 | B-03 | - | `requirements-dev.txt` | 2 packages with exact versions, for the tests only; `docs/` is built and committed on purpose, because GitHub Pages serves it | ee65783 | 2026-12-23 | pass |
 | E-3-003 | B-04 | R-14 | `pip-audit -r requirements-dev.txt` | "No known vulnerabilities found" | ee65783 | 2026-12-23 | pass |
@@ -198,6 +207,7 @@ belong to the private history of the project. The public history starts with ver
 | E-3-013 | B-01, B-07, B-13 | all | `git clone` without a login; `python3 tools/build.py`; `python3 tools/check.py` on Python 3.9 and 3.12 | "25 lectures, 443 slides, 5.5 MB"; no difference in `docs/`; Ran 39 tests, OK, 1 of them skipped, because a clone has no drafts | 975ef84 | 2026-12-25 | pass |
 | E-3-014 | B-01, B-07, B-13 | all | `git clone` without a login; `python3 tools/build.py`; `python3 tools/check.py` on Python 3.9 and 3.12 | "25 lectures, 443 slides, 5.5 MB"; no difference in `docs/`; Ran 40 tests, OK, 1 of them skipped, because a clone has no drafts | 64ad6d6 | 2026-12-25 | pass |
 | E-3-015 | B-01, B-07, B-13 | all | `git clone` without a login; `python3 tools/build.py`; `python3 tools/check.py` on Python 3.9 and 3.12 | 25 lectures, 443 slides, 5.6 MB; no difference in `docs/`; Ran 44 tests, OK, 1 of them skipped, on both | 1.12.1 | 2026-12-26 | pass |
+| E-3-016 | B-01, B-07, B-13 | all | `python3 tools/build.py`; `python3 tools/check.py` on a clone | 25 lectures, 441 slides, 5.6 MB; no difference in `docs/`; 44 tests, 0 failed | 1.12.2 | 2026-12-26 | pass |
 | E-4-001 | T-01 to T-03, T-09 | R-01, R-05 to R-09, R-14, R-15 | `python3 tools/check.py` | Ran 33 tests, OK | ee65783 | 2026-12-23 | pass |
 | E-4-002 | T-02, T-04, T-17 | R-02 to R-07, R-10, R-11, R-13 | `python3 tools/browser_test.py chromium`, every slide on a laptop and on a phone included | 1994 checks, 0 failed, 129 s | ee65783 | 2026-12-23 | pass |
 | E-4-003 | T-02, T-04, T-17 | R-02 to R-07, R-10, R-11, R-13 | `python3 tools/browser_test.py webkit` | 1989 checks, 0 failed, 137 s. Its test build neither swipes nor scrolls with the arrows, so it does 5 checks less | ee65783 | 2026-12-23 | pass |
@@ -254,6 +264,7 @@ belong to the private history of the project. The public history starts with ver
 | E-4-054 | T-01 to T-04, T-09, T-17 | R-01 to R-23 | `python3 tools/browser_test.py chromium`, `webkit` on a clone of each version | 5162 and 5157 checks for 1.8.0, 5286 and 5281 for 1.9.0 and 1.9.1, 5423 and 5418 for 1.9.2, 5595 and 5588 for 1.11.0, 5603 and 5597 for 1.11.2, 6175 and 6093 for 1.12.0; for 1.12.1 the ten parts that its two scripts touch, 771 and 691; a part that failed ran again once its cause was found: WebKit ran out of memory for its pictures, or drew too few frames to judge, while up to nineteen other tests used the computer | 1.12.0 | 2026-12-26 | pass |
 | E-4-055 | T-13 | R-02 | the owner did not see the new game after its release: the answer of the site for a lecture and for a script | a browser may show its stored copy for ten minutes. Since 1.9.1 the address of every lecture, script and style carries a mark of its content, so a new version has a new address | 1.12.0 | 2026-12-26 | fixed in 1.9.1 |
 | E-4-056 | T-13 | R-23 | every slide of the public 1.12.0 one after the other in WebKit, faster than a person turns them | Safari allows 100 new addresses in ten seconds, and the next one stopped the script: the slides stayed whole, the address did not follow | 1.12.0 | 2026-12-26 | fixed in 1.12.1 |
+| E-4-057 | T-01 to T-04, T-09, T-17 | R-01 to R-23 | `python3 tools/browser_test.py chromium`, `webkit` on a clone | 6173 and 6091 checks, 0 failed; the changed slides looked at on a computer and on a phone | 1.12.2 | 2026-12-26 | pass |
 | E-5-001 | RL-01, RL-11 | - | `plan.md` RULES THAT BIND; GitHub, a private repository of a free account | first import without a pull request; no branch protection there | - | 2026-12-23 | n/a (from run 2 on; when it is public) |
 | E-5-002 | RL-02 | all | - | no workflow run yet; E-3-006 stands in | - | 2026-12-23 | gate (G-CI) |
 | E-5-003 | RL-03 | all | every part of both test files on a fresh clone | E-4-001, E-4-002, E-4-003 | ee65783 | 2026-12-23 | pass |
@@ -268,6 +279,7 @@ belong to the private history of the project. The public history starts with ver
 | E-5-012 | RL-03 to RL-08 | all | `CHANGELOG.md` [1.7.0]; E-2-028, E-3-013, E-4-044 | written; the tags wait for the owner | 975ef84 | 2026-12-25 | gate (G-RELEASE) |
 | E-5-013 | RL-03 to RL-08 | all | `CHANGELOG.md` [1.7.1] and [1.7.2]; E-2-031, E-3-014, E-4-047 | written; the tags wait for the owner | 64ad6d6 | 2026-12-25 | gate (G-RELEASE) |
 | E-5-014 | RL-03 to RL-08 | all | `CHANGELOG.md` [1.8.0] to [1.12.1]; E-2-035, E-3-015, E-4-054 | written; the tags wait for the owner | 1.12.1 | 2026-12-26 | gate (G-RELEASE) |
+| E-5-015 | RL-03 to RL-08 | all | `CHANGELOG.md` [1.12.2]; E-2-038, E-3-016, E-4-057 | written; the tags wait for the owner | 1.12.2 | 2026-12-26 | gate (G-RELEASE) |
 | E-6-001 | DP-01, DP-08, DP-10 | all | the private preview's list of files with their sha256, against `docs/` and the drafts | 313 of 313 files are the same | ee65783 | 2026-12-23 | pass |
 | E-6-002 | DP-02 | - | `plan.md` THE RUNBOOK | GitHub Pages: two settings, written down | - | 2026-12-23 | n/a (nothing of ours runs there) |
 | E-6-003 | DP-03 | all | the preview opens only for its owner | the same files pass on a local server and inside a restricted frame; nobody has walked through the preview yet | - | 2026-12-23 | fail |
@@ -291,6 +303,7 @@ belong to the private history of the project. The public history starts with ver
 | E-6-021 | DP-03 | R-02, R-03, R-07, R-10, R-17 to R-20 | the public page in Chromium and WebKit; every new source line and the card About | 179 checks in Chromium and 177 in WebKit, and 105 pictures in each, 0 failed; the new lines are there | 64ad6d6 | 2026-12-25 | pass |
 | E-6-022 | DP-07, DP-09 | all | the sha256 of every file at https://pivezhan.github.io/csc4110/ against `docs/`, after each of the versions 1.8.0 to 1.12.1 | the same for every file, each time; for 1.12.0 and 1.12.1 565 of 565 | 1.12.1 | 2026-12-26 | pass |
 | E-6-023 | DP-03 | R-02, R-03, R-07, R-10, R-18 to R-23 | the public address of 1.12.0: every slide with all its steps on phones of 390 by 664, 360 by 560, 750 by 342 and 932 by 430, in WebKit and in Chromium; twelve parts of the browser test there: `flow`, `wording`, `board`, `touch`, `captions`, `code`, `links1` to `links3`, `misses`, `projects`, `staff` | 443 of 443 slides whole and readable on each; 835 checks in Chromium and 757 in WebKit, 0 failed; one error in the script, see E-4-056 | 1.12.0 | 2026-12-26 | pass |
+| E-6-024 | DP-03, DP-07, DP-09 | all | the sha256 of every file at https://pivezhan.github.io/csc4110/ against `docs/`; Lecture 0 there in Chromium and WebKit, on a computer and on a phone | 565 of 565 files are the same; all 21 slides open at their address in both engines on a computer and on a phone, none shows a weight or a letter, the two old addresses open the lecture: 264 checks, 0 failed | 1.12.2 | 2026-12-26 | pass |
 | E-7-001 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK | clone, build, test, look and revert were all run by hand (E-3-001, E-6-004); going public was not | ee65783 | 2026-12-23 | pass |
 | E-7-002 | OP-02 | R-02, R-14 | the player with cdn.jsdelivr.net blocked, then open again; the page without its script | "The Python runtime could not be loaded here. The code still shows; run it in a terminal."; the next Run works; without the script the page is a list of all lectures | ee65783 | 2026-12-23 | pass |
 | E-7-003 | OP-03 | all | a clone from GitHub against the local repository | the same tree 40e3f98 | ee65783 | 2026-12-23 | pass |
@@ -305,6 +318,7 @@ belong to the private history of the project. The public history starts with ver
 | E-7-012 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK, "A change goes out" | done once as written, for 1.7.0 | 975ef84 | 2026-12-25 | pass |
 | E-7-013 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK, "A change goes out" | done twice as written, for 1.7.1 and 1.7.2 | 64ad6d6 | 2026-12-25 | pass |
 | E-7-014 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK, "A change goes out" | 1.9.1 was at the address 19 min after the owner had not found the game, 1.9.2 54 min after the remark about the phones; no version had to be taken back | 1.12.1 | 2026-12-26 | pass |
+| E-7-015 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK, "A change goes out" | followed as written; nothing new to write down | 1.12.2 | 2026-12-26 | pass |
 | E-8-001 | M-01 | R-10 to R-13 | `plan.md` TARGET, the table of numbers | first view under 1 MB (E-4-001); 14 screens and WCAG (E-4-002, E-4-003); frames E-4-013; seconds E-4-014; Firefox: no signal yet | ee65783 | 2026-12-23 | pass |
 | E-8-002 | M-02, M-03 | - | `devops/PROFILE.md` §5 | no server of ours | - | 2026-12-23 | n/a (see the profile) |
 | E-8-003 | M-04, M-09 | all | the table below | first row | ee65783 | 2026-12-23 | pass |
@@ -367,6 +381,7 @@ belong to the private history of the project. The public history starts with ver
 | 7 | 1 to production (1.7.0) | 71 s from the merge to the address | 1.2.0 to 1.6.0 had the fault E-4-043, so 3 of 9 releases so far needed a later fix | 1 h 9 min of work from the report to the address |
 | 8 | 2 to production (1.7.1, 1.7.2) | 56 s and 63 s from the merge to the address | the missing names and the words on the edges were public since 1.0.1; no release broke anything new, so still 3 of 11 releases needed a later fix | 42 min from the question to the address |
 | 9 | 10 to production (1.8.0 to 1.12.1) | 52 to 68 s from the push to the address for 1.11.0 to 1.12.1 | 1.8.0 had slips in its new words (E-2-034), 1.9.0 did not show at once (E-4-055), and in 1.10.0 one arrow led elsewhere than it said (E-2-037), so 6 of 21 releases so far needed a later fix | 19 min from the remark about the game to the address, 54 min for the phones |
+| 10 | 1 to production (1.12.2) | 51 s from the push to the address | 1.12.1 needed no repair, so still 6 of 22 releases needed a later fix | not needed |
 
 ## X-LOG (one entry per run, newest last; P-LOG writes it and copies it to `plan.md`)
 
@@ -382,3 +397,4 @@ belong to the private history of the project. The public history starts with ver
 | X008 | 2026-12-25 | 7 | T-2.10 to T-2.12 | version 1.7.0: R-20 is met, a click or a tap beside what lies open closes it and leads back to where it was opened; About and the AI-use statement lie on a lecture instead of closing it; every project shows its words in every window, which since 1.2.0 it had not in very tall ones; a new portrait of the lecture grader; evidence in `devops/STATE.md` | T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
 | X009 | 2026-12-25 | 8 | T-2.13, T-2.14 | version 1.7.1: the later lectures name what they build on, too, Lecture 17 the course and the research of Amiangshu Bosu, Lecture 21 the book of Václav Rajlich, Lecture 24 the slides of Highline College; short examples in seven more lectures name where they come from; `CREDITS.md` lists them all. Version 1.7.2: the words of five drawings have room in their boxes; two faults of the browser test are gone; evidence in `devops/STATE.md` | T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
 | X010 | 2026-12-26 | 9 | T-2.15 to T-2.22 | versions 1.8.0 to 1.12.1: every lecture, exercise and drawing and every process file is in words and examples of this page's own (R-21); the board game of Lecture 2 is a game that visitors play, one requirement after the other; a click on a sentence plays its part of the drawing (R-22); every slide can be read on a phone, upright and sideways (R-23); a new version shows at once; sixteen fresh readers went through everything, and what they found is repaired; the versions before 1.12.1 are out of the public history; the profile was read again; evidence in `devops/STATE.md` | T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
+| X011 | 2026-12-26 | 10 | T-2.23 | version 1.12.2: at the word of the owner, Lecture 0 no longer shows the weights of the course and the letter scale; its first two slides name the dates in their place; R-08 says so; evidence in `devops/STATE.md` | T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
