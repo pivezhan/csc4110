@@ -3,6 +3,17 @@
 The newest version is first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), the
 numbers follow [Semantic Versioning](https://semver.org/). Version 1.0.0 is the first public one.
 
+## [1.16.0] - 2026-12-31
+
+### Added
+
+- The board game of Lecture 2 has [a page of its own](https://pivezhan.github.io/csc4110/game/), which opens without the
+  course page and is made to be shared. It holds both boards, functional and non-functional, every rule as a sentence
+  that plays when somebody clicks it, and the chat room.
+- It fits a phone, a laptop and the small square of a post, and it also works in a frame that allows no forms. A shared
+  link shows a picture of the game. The page carries what X asks for to play it inside the post.
+- The build takes both boards out of the lecture, so the two places stay the same.
+
 ## [1.15.0] - 2026-12-26
 
 ### Added

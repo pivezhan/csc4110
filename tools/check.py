@@ -69,6 +69,7 @@ class Page(HTMLParser):
 
 HOME = Page(DOCS / 'index.html')
 DECKS = {s['id']: Page(DOCS / 'lectures' / f'{s["deck"]}_interactive.html') for s in LECTURES}
+GAME = Page(DOCS / 'game' / 'index.html')
 
 
 class Build(unittest.TestCase):
@@ -192,13 +193,13 @@ class Links(unittest.TestCase):
     """Nothing on the site leads nowhere."""
 
     def test_own_files_exist(self):
-        for page in [HOME, *DECKS.values()]:
+        for page in [HOME, GAME, *DECKS.values()]:
             for link in {re.split('[?#]', x)[0] for x in page.links if not re.match(r'[a-z]+:|#', x)} - {''}:
                 with self.subTest(f'{page.path.name}: {link}'):
                     self.assertTrue((page.path.parent / link).exists())
 
     def test_scripts_styles_and_lectures_have_the_mark_of_their_content(self):
-        for page in [HOME, *DECKS.values()]:
+        for page in [HOME, GAME, *DECKS.values()]:
             kinds = ('.css', '.js', '_interactive.html') if page is HOME else ('.css', '.js')
             own = {x for x in page.links if not re.match(r'[a-z]+:|#', x)}
             for link in {x for x in own if re.split('[?#]', x)[0].endswith(kinds)}:
@@ -206,7 +207,7 @@ class Links(unittest.TestCase):
                     self.assertEqual(link, build.fresh(link.split('?')[0], page.path.parent))
 
     def test_files_named_in_the_styles_exist(self):
-        for sheet in (DOCS / 'page.css', DOCS / 'lectures' / 'lib' / 'deck.css'):
+        for sheet in (DOCS / 'page.css', DOCS / 'lectures' / 'lib' / 'deck.css', DOCS / 'game' / 'game.css'):
             for link in re.findall(r'url\(["\']?([^)"\']+)', sheet.read_text()):
                 if not link.startswith(('data:', '#')):
                     with self.subTest(f'{sheet.name}: {link}'):
@@ -237,19 +238,67 @@ class Links(unittest.TestCase):
                     )
 
     def test_ids_are_unique(self):
-        for page in [HOME, *DECKS.values()]:
+        for page in [HOME, GAME, *DECKS.values()]:
             with self.subTest(page.path.name):
                 self.assertEqual(len(page.ids), len(set(page.ids)))
+
+
+class Game(unittest.TestCase):
+    """The board game on a page of its own, for a link that somebody shares."""
+
+    def setUp(self):
+        self.text, self.deck = GAME.path.read_text(), DECKS[build.HOST['id']].path.read_text()
+
+    def test_it_plays_the_boards_of_the_lecture(self):
+        for part in (r'<g class="cell"[^>]*>', r'data-(?:start|turn|money|tosses)="[^"]*"', r'<g class="luck[^>]*>'):
+            with self.subTest(part):
+                found = re.findall(part, self.text)
+                self.assertEqual(found, re.findall(part, self.deck))
+                self.assertTrue(found)
+
+    def test_it_says_every_rule_once_in_the_words_of_the_lecture(self):
+        listed = re.findall(r'<li><b>(N?FR\d+) [^<]+:</b> (.+)</li>', self.text)
+        rules = re.findall(r'data-no="[1-9]\d*" data-says="([^"]+)"', self.deck)
+        self.assertEqual([name for name, _ in listed], [f'FR{n}' for n in range(1, 11)] + ['NFR1', 'NFR2', 'NFR3'])
+        self.assertEqual([says for _, says in listed[:10]], rules)
+        for name, says in listed[10:]:
+            with self.subTest(name):
+                self.assertIn(f'</b> {says}</li>', self.deck)
+
+    def test_it_stands_alone(self):
+        links = re.findall(r'<a ([^>]*\bhref=[^>]*)>', self.text)
+        self.assertIn(f'href="{build.SITE}" target="_blank" rel="noopener"', links)
+        for link in links:
+            with self.subTest(link):
+                self.assertRegex(link, r'^href="https://[^"]+" target="_blank" rel="noopener"$')
+
+    def test_a_shared_link_shows_its_picture_and_can_play_in_the_post(self):
+        meta = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)">', self.text))
+        own = f'{build.SITE}game/'
+        self.assertEqual([meta[x] for x in ('twitter:card', 'twitter:player', 'og:url')], ['player', own, own])
+        sides = [int(meta[f'twitter:player:{x}']) for x in ('width', 'height')]
+        for name, size in (('og:image', (1200, 630)), ('twitter:image', tuple(2 * x for x in sides))):
+            with self.subTest(name):
+                self.assertEqual(meta[name][: len(own)], own)
+                picture = (DOCS / 'game' / meta[name][len(own) :]).read_bytes()
+                self.assertIn(b'\xff\xc0\x00\x11\x08' + b''.join(x.to_bytes(2, 'big') for x in size[::-1]), picture)
+                self.assertTrue(meta[f'{name}:alt'])
+        self.assertLessEqual(len(meta['twitter:title']), 70)
+        self.assertLessEqual(len(meta['twitter:description']), 200)
+
+    def test_it_stays_light(self):
+        own = {x.split('?')[0] for x in GAME.links if not re.match(r'[a-z]+:|#', x)}
+        fonts = [DOCS / 'fonts' / 'nunito.woff2', *(DOCS / 'lectures' / 'lib').glob('lecture-sans-*.woff2')]
+        files = [GAME.path, *(GAME.path.parent / x for x in own), *fonts]
+        self.assertLess(sum(f.stat().st_size for f in files), 700_000)
 
 
 class Rules(unittest.TestCase):
     """What the page must never do."""
 
     def test_page_says_nothing_about_marks(self):
-        self.assertEqual(
-            re.findall(r'(?i)\b(?:quiz\w*|midterm|exams?|examination|grad(?:e|es|ed|ing)|rubric|canvas)\b', HOME.text),
-            [],
-        )
+        marks = r'(?i)\b(?:quiz\w*|midterm|exams?|examination|grad(?:e|es|ed|ing)|rubric|canvas)\b'
+        self.assertEqual(re.findall(marks, f'{HOME.text} {GAME.text}'), [])
 
     def test_lectures_carry_no_quiz_hints(self):
         for name, deck in DECKS.items():
@@ -276,7 +325,7 @@ class Rules(unittest.TestCase):
 
     def test_nothing_gives_a_mail_address(self):
         sources = [*SRC.rglob('*.json'), *SRC.rglob('*.qmd')]
-        for path in [HOME.path, *(deck.path for deck in DECKS.values()), *sources]:
+        for path in [HOME.path, GAME.path, *(deck.path for deck in DECKS.values()), *sources]:
             with self.subTest(path.name):
                 found = re.findall(r'[\w.+-]+@(?!example\.com)[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b', path.read_text())
                 self.assertEqual([a for a in found if a != 'git@github.com'], [])
@@ -308,6 +357,8 @@ class Rules(unittest.TestCase):
             for name, text in {**texts, 'the page': HOME.text}.items():
                 with self.subTest(f'{model}: {name}'):
                     self.assertIn(model, ' '.join(text.split()))
+        self.assertIn(build.helped(), GAME.text)
+        self.assertIn(f'{build.SITE}#ai', GAME.links)
         for name, deck in DECKS.items():
             with self.subTest(name):
                 self.assertIn(build.helped(), deck.path.read_text().split('</section>')[0])
@@ -326,7 +377,8 @@ class Rules(unittest.TestCase):
                 with self.subTest(f'{name}: {part}'):
                     self.assertIn(part, text)
         self.assertIn('\n## Cite this work\n', texts['README.md'])
-        self.assertIn('https://github.com/pivezhan/csc4110#cite-this-work', HOME.links)
+        for page in (HOME, GAME):
+            self.assertIn('https://github.com/pivezhan/csc4110#cite-this-work', page.links)
 
     def test_the_licences_are_named_everywhere_with_what_they_leave_out(self):
         deed = 'https://creativecommons.org/licenses/by/4.0/'
@@ -341,6 +393,7 @@ class Rules(unittest.TestCase):
             with self.subTest(f'CREDITS.md: {part}'):
                 self.assertIn(part, (ROOT / 'CREDITS.md').read_text())
         self.assertIn(deed, HOME.links)
+        self.assertIn(deed, GAME.links)
         self.assertIn('https://github.com/pivezhan/csc4110/blob/main/LICENSE-CODE', HOME.links)
         rights = (ROOT / 'README.md').read_text().split('\n## Rights\n')[1]
         for part in (
@@ -366,12 +419,12 @@ class Rules(unittest.TestCase):
         self.assertEqual([f.name for f in DOCS.rglob('*logo*')], [])
 
     def test_pictures_are_described_or_marked_as_decoration(self):
-        for page in [HOME, *DECKS.values()]:
+        for page in [HOME, GAME, *DECKS.values()]:
             with self.subTest(page.path.name):
                 self.assertEqual([p.get('src') for p in page.pictures if 'alt' not in p], [])
 
     def test_site_runs_only_its_own_scripts(self):
-        for page in [HOME, *DECKS.values()]:
+        for page in [HOME, GAME, *DECKS.values()]:
             with self.subTest(page.path.name):
                 self.assertEqual([s for s in page.scripts if '//' in s], [])
 

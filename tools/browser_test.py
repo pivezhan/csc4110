@@ -1561,6 +1561,161 @@ def gamed(v, kind):
     v.check(f'{kind}: who writes a message stays on the slide', now == before and told == 'p ', [now, told])
 
 
+PLACED = """() => {
+  const W = innerWidth, H = innerHeight, found = [], $ = q => document.querySelector(q), card = $('.reveal');
+  const board = $('.present [data-scene=board]').getBoundingClientRect(), dice = $('.present .dice').getBoundingClientRect();
+  if (card.scrollWidth > card.clientWidth + 1) found.push('the page scrolls sideways');
+  if (document.scrollingElement.scrollHeight > H + 1) found.push('the window scrolls beside the page');
+  if (board.left < 0 || board.top < 0 || board.right > W || board.bottom > H) found.push(`the board ends at ${board.right}, ${board.bottom}`);
+  if (dice.height < 24) found.push(`the dice are ${dice.height} px high`);
+  for (const q of ['header', '.kinds', '.present .beside', 'footer']) {
+    const r = $(q).getBoundingClientRect();
+    if (!r.width) continue; // a small square shows the board and the two buttons, nothing else
+    if (Math.min(r.right, board.right) - Math.max(r.left, board.left) > 1 && Math.min(r.bottom, board.bottom) - Math.max(r.top, board.top) > 1) found.push(`${q} lies under the board`);
+    if (r.left < 0 || r.right > W + 1) found.push(`${q} is cut off`);
+    if (r.left > board.right && (r.bottom > H + 1 || q === '.present .beside' && r.height < 30)) found.push(`${q} has no room beside the board`);
+  }
+  for (const b of document.querySelectorAll('.kinds button')) {
+    const r = b.getBoundingClientRect(), words = document.createRange();
+    words.selectNodeContents(b.querySelector('b'));
+    if (r.height < 24 || b.scrollWidth > b.clientWidth + 1 || words.getClientRects().length > 1) found.push(`"${b.textContent}" does not fit`);
+  }
+  return found;
+}"""  # what of the page with the board game does not fit into the window
+
+
+def alone(new):
+    """The board game on a page of its own: it fits everywhere, also in a post, and plays like the one in the lecture."""
+    for width, height in [
+        *SCREENS,
+        (1000, 800),
+        (700, 600),
+        (506, 506),
+        (480, 480),
+        (350, 350),
+        (560, 315),
+        (480, 270),
+    ]:
+        v = new(width, height)
+        for name in ('functional', 'non-functional'):
+            v.page.goto('about:blank')
+            v.page.goto(f'{v.address.rsplit("/", 1)[0]}/game/#{name}')
+            v.page.evaluate('document.fonts.ready')
+            found = v.page.evaluate(PLACED)
+            v.check(f'{name} fits at {width} by {height}', not found, found)
+        v.page.context.close()
+    tossed(new(1280, 800), 'by mouse')
+    tossed(new(390, 844, has_touch=True, reduced_motion='reduce'), 'by finger')
+    framed(new(760, 1400))
+
+
+def tossed(v, way):
+    """Plays both boards to the end and compares them with the rules; then the sentences, the two buttons and the chat room."""
+    game = "document.querySelector('.present [data-scene=board]')"
+    still, parts = f"{game}.getAttribute('aria-busy') === 'false'", ('at', 'money', 'turn', 'cells')
+
+    def touch(button):
+        (v.page.tap if way == 'by finger' else v.page.click)(button)
+        v.wait(still)
+        return v.page.evaluate(GAME)
+
+    v.page.goto(f'{v.address.rsplit("/", 1)[0]}/game/')
+    v.wait(still)
+    now, card, states = v.page.evaluate(GAME), 0, []
+    tosses = [[int(x) for x in toss.split(',')] for toss in v.page.evaluate(f'{game}.dataset.tosses').split()]
+    for no, faces in enumerate(tosses, 1):
+        want, rule, card = turn(now, faces, card)
+        now = touch('.present .dice')
+        good = all(now[x] == want[x] for x in parts) and now['rule'] == rule and now['lit'] == [f'FR{no}']
+        v.check(f'{way}: toss {no} follows its rule "{rule}"', good, [now['rule'], now['at'], now['money'], now['lit']])
+        states.append(now)
+        if way == 'by mouse':  # the board stands beside the sentences
+            seen = """() => {
+              const box = document.querySelector('.present .beside').getBoundingClientRect(), r = document.querySelector('.present li.now').getBoundingClientRect();
+              return r.top > box.top - 1 && r.bottom < box.bottom + 1;
+            }"""
+            v.check(f'{way}: the sentence of toss {no} is in sight', v.page.evaluate(seen))
+        calls = v.page.evaluate("document.querySelector('#tab-non-functional').matches('.onward')")
+        v.check(f'{way}: the other board calls only after the last rule ({no})', calls == (no == len(tosses)))
+    now = touch('.present li:nth-child(3)')
+    good = now['lit'] == ['FR3'] and all(now[x] == states[2][x] for x in parts)
+    v.check(f'{way}: a click on a sentence plays its rule', good, [now['lit'], now['at'], now['money']])
+    here = "[document.querySelector('.present').id, location.hash, document.activeElement.id]"
+    if way == 'by mouse':
+        v.page.focus('#tab-functional')
+        for key, name in (('ArrowRight', 'non-functional'), ('ArrowLeft', 'functional'), ('End', 'non-functional')):
+            v.page.keyboard.press(key)
+            now = v.page.evaluate(here)
+            v.check(
+                f'{way}: {key} turns to the board "{name}"', now == [f'board-{name}', f'#{name}', f'tab-{name}'], now
+            )
+    else:
+        v.page.tap('#tab-non-functional')
+        v.check(
+            f'{way}: a tap turns to the other board',
+            v.page.evaluate(here)[:2] == ['board-non-functional', '#non-functional'],
+        )
+    for no, rule in enumerate(('watch', 'turn', 'chat'), 1):
+        now = touch('.present .dice')
+        v.check(
+            f'{way}: touch {no} shows a quality',
+            now['rule'] == rule and now['lit'] == [f'NFR{no}'],
+            [now['rule'], now['lit']],
+        )
+    told(v, v.page, way)
+
+
+def told(v, page, way):
+    """Writes into the chat room of the board game, once with the Enter key and once with the button."""
+    field, lines = '.present .chat input', "[...document.querySelectorAll('.present .log p')].map(p => p.textContent)"
+    for go, text, why in (
+        ('Enter', 'a<b', 'refused: the sign < is not allowed'),
+        ('Enter', 'Good toss!', ''),
+        ('Send', 'Your turn', ''),
+    ):
+        before = page.evaluate(lines)
+        page.fill(field, text)
+        page.press(field, 'Enter') if go == 'Enter' else page.click('.present .chat form button')
+        now, said = page.evaluate(lines), page.text_content('.present .why')
+        v.check(
+            f'{way}: {go} sends "{text}" once',
+            said == why and now == before + ([] if why else [text]),
+            [said, now[-2:]],
+        )
+
+
+def framed(v):
+    """A frame that another page draws around the game, as X does in a post: it allows scripts, but no forms."""
+    site, rules = v.address.rsplit('/', 1)[0], 'allow-popups allow-same-origin allow-scripts'
+    v.page.context.route(
+        'https://pivezhan.github.io/**', lambda r: r.fulfill(body='the course', content_type='text/html')
+    )
+    sizes = ((480, 480), (700, 800))
+    v.page.set_content(
+        ''.join(f'<iframe sandbox="{rules}" src="{site}/game/" width="{w}" height="{h}"></iframe>' for w, h in sizes)
+    )
+    for (width, _), frame in zip(sizes, v.page.frames[1:]):
+        frame.wait_for_selector('.present .dice')
+        for name, first in (('functional', 'FR'), ('non-functional', 'NFR')):
+            frame.click(f'#tab-{name}')
+            for no in (1, 2):
+                frame.click('.present .dice')
+                frame.wait_for_function(
+                    "document.querySelector('.present [data-scene=board]').getAttribute('aria-busy') === 'false'"
+                )
+                now = frame.evaluate(GAME)
+                good = (
+                    now['arrows'] == [f'{first}{(no - 2) % (10 if first == "FR" else 3) + 1}', f'{first}{no + 1}']
+                    and now['no'] == no
+                )
+                v.check(f'in a frame of {width}: toss {no} shows {first}{no}', good, [now['no'], now['arrows']])
+    told(v, frame, 'in a frame')
+    with v.page.expect_popup() as course:
+        frame.click('footer a')
+    course.value.wait_for_url('https://pivezhan.github.io/csc4110/')
+    v.check('in a frame: the link opens the course in a tab of its own', v.page.frames[-1].url.startswith(site))
+
+
 def scenes(new):
     """The drawings that play: the trip to Chicago, the two maps, the house plan and the ten swings."""
     played(new(1280, 800), 'with motion', 5000)
@@ -2143,6 +2298,12 @@ def access(new):
             v.page.evaluate(axe)
             found = v.page.evaluate(BROKEN)
             v.check(f'{view or "home"} at {width} keeps the rules', not found, found)
+        for name in ('functional', 'non-functional'):
+            v.page.goto('about:blank')
+            v.page.goto(f'{v.address.rsplit("/", 1)[0]}/game/#{name}')
+            v.page.evaluate(axe)
+            found = v.page.evaluate(BROKEN)
+            v.check(f'the board game, {name}, at {width} keeps the rules', not found, found)
 
 
 def slides(new, part=0, parts=1, size=(1280, 720)):
@@ -2419,6 +2580,7 @@ PARTS = {
     'steps': steps,
     'staff': staff,
     'board': board,
+    'alone': alone,
     'scenes': scenes,
     'plain': plain,
     'access': access,
