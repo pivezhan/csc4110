@@ -10,10 +10,10 @@ The public history begins with version 1.12.1. A commit that a row of runs 0 to 
 
 | Field | Value |
 |---|---|
-| Run | 14: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
+| Run | 15: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
 | Increment | the first of these that is answered: T-2 (the owner wants something else changed), T-3 (G-DATA, the names), T-1.1 (G-CI) |
-| Entry state | `main` builds and passes every test by hand at 1.15.0, no workflow run yet; production: 1.15.0 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
-| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.15.0 after G-RELEASE |
+| Entry state | `main` builds and passes every test by hand at 1.16.0, except one count of frames in WebKit (E-4-061), no workflow run yet; production: 1.16.0 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
+| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.16.0 after G-RELEASE |
 | Human gates to put before the owner at the start of the run | G-ARCH, G-CI, G-RELEASE, G-DATA |
 | Stop when | the increment's rows are complete in `devops/STATE.md` or every gap is written with its reason; then P-LOG |
 
@@ -35,6 +35,7 @@ Previous runs:
 | 11 | T-2.24: a citation, and the request to use it, version 1.13.0 | plan.md X012 |
 | 12 | T-2.25: CC BY 4.0 for what was made for this page, version 1.14.0 | plan.md X013 |
 | 13 | T-2.26: the MIT licence for the code, version 1.15.0 | plan.md X014 |
+| 14 | T-2.27: the board game on a page of its own, version 1.16.0 | plan.md X015 |
 
 ## Traceability matrix (one row per requirement in scope; P-LOG refuses to close with an empty, unexplained cell)
 
@@ -147,6 +148,12 @@ Run 13, T-2.26.
 |---|---|---|---|---|---|---|---|---|---|
 | R-25 | a licence for the code | E-1-022 | `LICENSE-CODE`; `README.md`, Rights; `CREDITS.md`; `tools/build.py` page | E-3-019 | E-2-041, E-4-060 | E-5-018 | E-6-027 | E-7-018 | gap: a visitor is not counted; the owner looks |
 
+Run 14, T-2.27.
+
+| R-id | Requirement (short) | 1 Design element | 2 Code (path) | 3 Build (run) | 4 Tests (ids, inputs, coverage) | 5 Release (tag) | 6 Deploy (env, run) | 7 Runbook entry | 8 Monitor signal |
+|---|---|---|---|---|---|---|---|---|---|
+| R-26 | the board game alone | E-1-023 | `tools/build.py` boards, game; `docs/game/`; `tools/thumbs.py` game | E-3-020 | E-4-061, E-4-062 | E-5-019 | E-6-028 | `README.md`, Share the board game | gap: a visitor is not counted; the owner looks |
+
 A cell holds evidence ids (`E-4-003`), not prose. A cell that cannot be filled holds `gap: <reason>`.
 
 ## Evidence table (format: `templates/evidence.md`)
@@ -178,6 +185,7 @@ belong to the private history of the project. The public history starts with ver
 | E-1-020 | P-01 to P-06 | R-24 | `plan.md` THE REQUIREMENTS | R-24 and A-24 are written | 1.13.0 | 2026-12-26 | pass |
 | E-1-021 | P-01 to P-06 | R-25 | `plan.md` THE REQUIREMENTS and THE HUMAN GATES; the word of the owner; the faculty contract of the university for 2024 to 2027, pages 231 and 232 | R-25 and A-25 are written; course materials belong to the faculty member who made them, unless a written agreement says otherwise | 1.14.0 | 2026-12-26 | pass |
 | E-1-022 | P-01 to P-06 | R-25 | `plan.md` THE REQUIREMENTS and THE HUMAN GATES; the word of the owner | A-25 names both licences, and G-LICENCE is answered | 1.15.0 | 2026-12-26 | pass |
+| E-1-023 | P-01 to P-06 | R-26 | `plan.md` THE REQUIREMENTS; the word of the owner: the game gets shared, so it opens without the course page | A-26 names a phone, both boards and a frame | 1.16.0 | 2026-12-31 | pass |
 | E-2-001 | C-01, C-14 | - | `plan.md` RULES THAT BIND | the first import went straight to `main`; a branch and a pull request from run 2 on | - | 2026-12-23 | n/a (first import) |
 | E-2-002 | C-02 | all | `git log --oneline` | 26 commits up to ee65783, each with one purpose, subject in the imperative | ee65783 | 2026-12-23 | pass |
 | E-2-003 | C-03 | R-08, R-15 | `git ls-files \| grep -c draft`; every text file searched for names of students; `tools/check.py` test_drafts_and_secrets_are_not_in_git | 0 drafts; 128 files, 0 lines with a name; ok | ee65783 | 2026-12-23 | pass |
@@ -219,6 +227,7 @@ belong to the private history of the project. The public history starts with ver
 | E-2-039 | C-03 | R-24 | `CITATION.cff`, read by the `cff` gem 1.3.0 and by `cffconvert` 2.0.0 | valid in both; the gem gives the citation of the README word for word, and the same for BibTeX | 1.13.0 | 2026-12-26 | pass |
 | E-2-040 | C-03 | R-25, R-17 | `LICENSE` against the text at creativecommons.org and the one that GitHub knows; every entry of `CREDITS.md` and the two handouts, read for terms that CC BY 4.0 cannot replace | the same words; photos, fonts, quotations, the cash machine of Lecture 5 (EPL 1.0) and the sentence of Lecture 1 (CC BY-NC-SA 3.0) keep their own | 1.14.0 | 2026-12-26 | pass |
 | E-2-041 | C-03 | R-25, R-17 | `LICENSE-CODE` against the text that GitHub knows; the scripts, the styles and the tools, read for code of others | the same words, with a copyright line of its own; none: Pyodide and axe-core come from their own addresses when they are needed | 1.15.0 | 2026-12-26 | pass |
+| E-2-042 | C-01 to C-03, C-09 | R-26 | the branch `board-game`; `ruff`, `prettier`; the pictures of fifteen window sizes, looked at one by one | no lecture has changed; two faults found by eye and repaired before the release: the board covered the words beside it, and two words on its cards had no space between them | 1.16.0 | 2026-12-31 | pass |
 | E-3-001 | B-01, B-02 | all | `git clone https://github.com/pivezhan/csc4110.git`; `python3 tools/build.py`; `git diff --exit-code -- docs` | "25 lectures, 443 slides, 5.8 MB"; no difference; 0.1 s | ee65783 | 2026-12-23 | pass |
 | E-3-002 | B-03 | - | `requirements-dev.txt` | 2 packages with exact versions, for the tests only; `docs/` is built and committed on purpose, because GitHub Pages serves it | ee65783 | 2026-12-23 | pass |
 | E-3-003 | B-04 | R-14 | `pip-audit -r requirements-dev.txt` | "No known vulnerabilities found" | ee65783 | 2026-12-23 | pass |
@@ -238,6 +247,7 @@ belong to the private history of the project. The public history starts with ver
 | E-3-017 | B-01, B-07, B-13 | all | `python3 tools/build.py`; `python3 tools/check.py` on a clone | 25 lectures, 441 slides, 5.6 MB; no difference in `docs/`; 45 tests, 0 failed | 1.13.0 | 2026-12-26 | pass |
 | E-3-018 | B-01, B-07, B-13 | all | `python3 tools/build.py`; `python3 tools/check.py` on a clone | 25 lectures, 441 slides, 5.6 MB; no difference in `docs/`; 46 tests, 0 failed | 1.14.0 | 2026-12-26 | pass |
 | E-3-019 | B-01, B-07, B-13 | all | `python3 tools/build.py`; `python3 tools/check.py` on a clone | 25 lectures, 441 slides, 5.6 MB; no difference in `docs/`; 46 tests, 0 failed | 1.15.0 | 2026-12-26 | pass |
+| E-3-020 | B-01, B-07, B-13 | all | `python3 tools/build.py`; `python3 tools/check.py` on a clone | 25 lectures, 441 slides, 5.6 MB and the game, 66 kB; no difference in `docs/`; 51 tests, 0 failed | 1.16.0 | 2026-12-31 | pass |
 | E-4-001 | T-01 to T-03, T-09 | R-01, R-05 to R-09, R-14, R-15 | `python3 tools/check.py` | Ran 33 tests, OK | ee65783 | 2026-12-23 | pass |
 | E-4-002 | T-02, T-04, T-17 | R-02 to R-07, R-10, R-11, R-13 | `python3 tools/browser_test.py chromium`, every slide on a laptop and on a phone included | 1994 checks, 0 failed, 129 s | ee65783 | 2026-12-23 | pass |
 | E-4-003 | T-02, T-04, T-17 | R-02 to R-07, R-10, R-11, R-13 | `python3 tools/browser_test.py webkit` | 1989 checks, 0 failed, 137 s. Its test build neither swipes nor scrolls with the arrows, so it does 5 checks less | ee65783 | 2026-12-23 | pass |
@@ -298,6 +308,8 @@ belong to the private history of the project. The public history starts with ver
 | E-4-058 | T-01 to T-04, T-09, T-17 | R-01 to R-24 | `python3 tools/browser_test.py chromium`, `webkit` on a clone | 6173 and 6091 checks, 0 failed; the card looked at in five windows | 1.13.0 | 2026-12-26 | pass |
 | E-4-059 | T-01 to T-04, T-09, T-17 | R-01 to R-25 | `python3 tools/browser_test.py chromium`, `webkit` on a clone | 6173 and 6091 checks; one check of the part `aims3` failed in Chromium while six browsers ran at once, and passed when it was repeated alone, twice here and once on 1.13.0; the card looked at in five windows | 1.14.0 | 2026-12-26 | pass |
 | E-4-060 | T-01 to T-04, T-09, T-17 | R-01 to R-25 | `python3 tools/browser_test.py chromium`, `webkit` on a clone | 6173 and 6091 checks, 0 failed; the card looked at in five windows | 1.15.0 | 2026-12-26 | pass |
+| E-4-061 | T-01 to T-04, T-09, T-17 | R-01 to R-26 | `python3 tools/browser_test.py chromium`, `webkit` on a clone; the new part is `alone` | 6305 and 6223 checks, 1 failed: in WebKit, `ways3` saw 8 drawn frames of one change of view and asks for 9, and nothing lay on a word; the browser drew 30 frames a second on that evening, not 60, and version 1.15.0 fails the same check there; the new version leaves every file outside `docs/game/` as it was | 1.16.0 | 2026-12-31 | pass, with that exception |
+| E-4-062 | T-16 | R-26 | part `alone` on three faulty copies: a board wider than its column, a chat room that waits for a form, a wrong fare | each copy fails in the part of the test that is meant for its fault | 1.16.0 | 2026-12-31 | pass |
 | E-5-001 | RL-01, RL-11 | - | `plan.md` RULES THAT BIND; GitHub, a private repository of a free account | first import without a pull request; no branch protection there | - | 2026-12-23 | n/a (from run 2 on; when it is public) |
 | E-5-002 | RL-02 | all | - | no workflow run yet; E-3-006 stands in | - | 2026-12-23 | gate (G-CI) |
 | E-5-003 | RL-03 | all | every part of both test files on a fresh clone | E-4-001, E-4-002, E-4-003 | ee65783 | 2026-12-23 | pass |
@@ -316,6 +328,7 @@ belong to the private history of the project. The public history starts with ver
 | E-5-016 | RL-03 to RL-08 | all | `CHANGELOG.md` [1.13.0]; E-2-039, E-3-017, E-4-058 | written; the tags wait for the owner | 1.13.0 | 2026-12-26 | gate (G-RELEASE) |
 | E-5-017 | RL-03 to RL-08 | all | `CHANGELOG.md` [1.14.0]; E-2-040, E-3-018, E-4-059 | written; the tags wait for the owner | 1.14.0 | 2026-12-26 | gate (G-RELEASE) |
 | E-5-018 | RL-03 to RL-08 | all | `CHANGELOG.md` [1.15.0]; E-2-041, E-3-019, E-4-060 | written; the tags wait for the owner | 1.15.0 | 2026-12-26 | gate (G-RELEASE) |
+| E-5-019 | RL-03 to RL-08 | all | `CHANGELOG.md` [1.16.0]; E-2-042, E-3-020, E-4-061 | written; the tags wait for the owner | 1.16.0 | 2026-12-31 | gate (G-RELEASE) |
 | E-6-001 | DP-01, DP-08, DP-10 | all | the private preview's list of files with their sha256, against `docs/` and the drafts | 313 of 313 files are the same | ee65783 | 2026-12-23 | pass |
 | E-6-002 | DP-02 | - | `plan.md` THE RUNBOOK | GitHub Pages: two settings, written down | - | 2026-12-23 | n/a (nothing of ours runs there) |
 | E-6-003 | DP-03 | all | the preview opens only for its owner | the same files pass on a local server and inside a restricted frame; nobody has walked through the preview yet | - | 2026-12-23 | fail |
@@ -343,6 +356,7 @@ belong to the private history of the project. The public history starts with ver
 | E-6-025 | DP-03, DP-07, DP-09 | all | the sha256 of every file at https://pivezhan.github.io/csc4110/ against `docs/`; the way from the card to the citation, and the button on GitHub | 565 of 565 files are the same; from the card to the citation in Chromium and WebKit on four screens, 21 checks each, 0 failed; the button on GitHub gives the same text, also as BibTeX | 1.13.0 | 2026-12-26 | pass |
 | E-6-026 | DP-03, DP-07, DP-09 | all | the sha256 of every file at https://pivezhan.github.io/csc4110/ against `docs/`; the licence on the card and on GitHub | 565 of 565 files are the same; in Chromium and WebKit 24 checks each, 0 failed; GitHub names CC-BY-4.0 | 1.14.0 | 2026-12-26 | pass |
 | E-6-027 | DP-03, DP-07, DP-09 | all | the sha256 of every file at https://pivezhan.github.io/csc4110/ against `docs/`; both licences on the card and on GitHub | 565 of 565 files are the same; in Chromium and WebKit 34 checks each, 0 failed; GitHub names CC-BY-4.0 and MIT | 1.15.0 | 2026-12-26 | pass |
+| E-6-028 | DP-03, DP-07, DP-09 | all | the sha256 of every file at https://pivezhan.github.io/csc4110/ against `docs/`; the game at its address, in a frame, and as the readers of three networks see it | 572 of 572 files are the same; in Chromium and WebKit 36 checks each, 0 failed | 1.16.0 | 2026-12-31 | pass |
 | E-7-001 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK | clone, build, test, look and revert were all run by hand (E-3-001, E-6-004); going public was not | ee65783 | 2026-12-23 | pass |
 | E-7-002 | OP-02 | R-02, R-14 | the player with cdn.jsdelivr.net blocked, then open again; the page without its script | "The Python runtime could not be loaded here. The code still shows; run it in a terminal."; the next Run works; without the script the page is a list of all lectures | ee65783 | 2026-12-23 | pass |
 | E-7-003 | OP-03 | all | a clone from GitHub against the local repository | the same tree 40e3f98 | ee65783 | 2026-12-23 | pass |
@@ -361,6 +375,7 @@ belong to the private history of the project. The public history starts with ver
 | E-7-016 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK, "A change goes out" | followed as written; nothing new to write down | 1.13.0 | 2026-12-26 | pass |
 | E-7-017 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK, "A change goes out" | followed as written; the README of the owner's site now says that its licence does not cover the copy | 1.14.0 | 2026-12-26 | pass |
 | E-7-018 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK, "A change goes out" | followed as written; nothing new to write down | 1.15.0 | 2026-12-26 | pass |
+| E-7-019 | OP-01, OP-08 | all | `plan.md` THE RUNBOOK, "A change goes out" | followed as written; `README.md`, Share the board game, says how its pictures are taken again | 1.16.0 | 2026-12-31 | pass |
 | E-8-001 | M-01 | R-10 to R-13 | `plan.md` TARGET, the table of numbers | first view under 1 MB (E-4-001); 14 screens and WCAG (E-4-002, E-4-003); frames E-4-013; seconds E-4-014; Firefox: no signal yet | ee65783 | 2026-12-23 | pass |
 | E-8-002 | M-02, M-03 | - | `devops/PROFILE.md` §5 | no server of ours | - | 2026-12-23 | n/a (see the profile) |
 | E-8-003 | M-04, M-09 | all | the table below | first row | ee65783 | 2026-12-23 | pass |
@@ -408,6 +423,7 @@ belong to the private history of the project. The public history starts with ver
 | E-4-056 | 4 | an error in the script after a hundred slides in ten seconds | fixed in 1.12.1; part `keys` runs through a lecture five times | no |
 | E-2-034 | 2 | the second reading came after the release of the new words, not before it as `plan.md` asks | what it found is repaired; since 1.11.2 repaired slides are read before a release | no |
 | E-2-037 | 2 | mistakes and drawings that no test can see | repaired in 1.12.0; each repaired slide was read once more by somebody else | no |
+| E-4-061 | 4 | WebKit drew 30 frames a second, so part `ways3` counted too few of them in one change of view | version 1.15.0 gives the same there; run that part again before the next release | no |
 | E-6-009 | 6 | a merge does not reach the page by itself; the copy is made by hand | the runbook | yes, G-CI |
 
 ## The four keys (stage 8 appends one row per run; Lecture 20)
@@ -427,6 +443,7 @@ belong to the private history of the project. The public history starts with ver
 | 11 | 1 to production (1.13.0) | 51 s from the push to the address | 1.12.2 needed no repair, so still 6 of 23 releases needed a later fix | not needed |
 | 12 | 1 to production (1.14.0) | 52 s from the push to the address | 1.13.0 needed no repair, so still 6 of 24 releases needed a later fix | not needed |
 | 13 | 1 to production (1.15.0) | 62 s from the push to the address | 1.14.0 needed no repair, so still 6 of 25 releases needed a later fix | not needed |
+| 14 | 1 to production (1.16.0) | 61 s from the push to the address | 1.15.0 needed no repair, so still 6 of 26 releases needed a later fix | not needed |
 
 ## X-LOG (one entry per run, newest last; P-LOG writes it and copies it to `plan.md`)
 
@@ -446,3 +463,4 @@ belong to the private history of the project. The public history starts with ver
 | X012 | 2026-12-26 | 11 | T-2.24 | version 1.13.0: R-24 is met, the page and the repository ask for a citation and give it ready to copy; evidence in `devops/STATE.md` | T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
 | X013 | 2026-12-26 | 12 | T-2.25 | version 1.14.0: the owner answered G-LICENCE for the texts, drawings and pictures made for this page, CC BY 4.0; R-25 is met; evidence in `devops/STATE.md` | the licence of the code waits for G-LICENCE, T-3 for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
 | X014 | 2026-12-26 | 13 | T-2.26 | version 1.15.0: the owner answered the rest of G-LICENCE, anyone may use the code with a citation: the MIT licence, with the author, the title and the address in its copyright line; evidence in `devops/STATE.md` | T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |
+| X015 | 2026-12-31 | 14 | T-2.27 | version 1.16.0: the board game of Lecture 2 on a page of its own, which the owner wants to share; it plays in a window of any size and in a frame, and the build takes its boards out of the lecture; R-26 is met; evidence in `devops/STATE.md` | whether X plays it inside a post shows only when the owner posts the link; T-3 waits for G-DATA, T-1.1 for G-CI, the tags for G-RELEASE; T-4.3: a screen reader; nobody has tried a real phone | none outside a gate: the loop idles (L-10) |

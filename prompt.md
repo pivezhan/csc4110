@@ -11,10 +11,10 @@ does; this file only names them and binds them to this project.
 
 | Field | Value |
 |---|---|
-| Run | 14: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
+| Run | 15: idle; it resumes on a new task, an answered gate or a monitor finding (L-10) |
 | Increment | the first of these that is answered: T-2 (the owner wants something else changed), T-3 (G-DATA, the names), T-1.1 (G-CI) |
-| Entry state | `main` builds and passes every test by hand at 1.15.0, no workflow run yet; production: 1.15.0 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
-| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.15.0 after G-RELEASE |
+| Entry state | `main` builds and passes every test by hand at 1.16.0, except one count of frames in WebKit (E-4-061), no workflow run yet; production: 1.16.0 at https://pivezhan.github.io/csc4110/; staging: a fresh clone on this computer; the owner's private preview is no longer refreshed |
+| Items for this run | stage 3: read the first run of the workflow, Firefox included; stage 5: the tag v1.16.0 after G-RELEASE |
 | Human gates to put before the owner at the start of the run | G-ARCH, G-CI, G-RELEASE, G-DATA |
 | Stop when | the increment's rows are complete in `devops/STATE.md` or every gap is written with its reason; then P-LOG |
 
@@ -36,6 +36,7 @@ Previous runs:
 | 11 | T-2.24: a citation, and the request to use it, version 1.13.0 | plan.md X012 |
 | 12 | T-2.25: CC BY 4.0 for what was made for this page, version 1.14.0 | plan.md X013 |
 | 13 | T-2.26: the MIT licence for the code, version 1.15.0 | plan.md X014 |
+| 14 | T-2.27: the board game on a page of its own, version 1.16.0 | plan.md X015 |
 
 ---
 

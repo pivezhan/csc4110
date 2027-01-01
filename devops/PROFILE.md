@@ -6,7 +6,7 @@ and asks (G-SCOPE), it does not improvise one. Rewrite this file only through P-
 in the X-LOG.
 
 ```
-tailored: 2026-12-26  from plan.md e5156396ec14 and prompt.md 99f823f77700
+tailored: 2026-12-31  from plan.md 3a6238bffa56 and prompt.md 9c290a54a71a
 ```
 
 ## 1. Identity
