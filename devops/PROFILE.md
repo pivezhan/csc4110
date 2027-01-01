@@ -50,7 +50,7 @@ records `n/a` with the reason in column 4, or asks.
 | Acceptance tests (the user's wording) | `plan.md` A-01 to A-23; the browser tests walk A-02 to A-04, A-06, A-10, A-11, A-16, A-18, A-20, A-22 and A-23 | 1, 4 |  |
 | Coverage: tool, criterion (line, branch), threshold |  | 4 | no threshold: the page's script runs in the browser; what no test reaches is found by placing faults (T-15, T-16) |
 | Linter | `ruff check tools`; `node --check docs/page.js`; `actionlint devops/ci.yml` | 2 |  |
-| Formatter | `ruff format tools`; `npx prettier@3.10.3 --write docs/page.js docs/page.css docs/lectures/lib/deck.js docs/lectures/lib/deck.css` | 2 |  |
+| Formatter | `ruff format tools`; `npx prettier@3.10.3 --write docs/page.js docs/page.css docs/lectures/lib/deck.js docs/lectures/lib/deck.css docs/game/game.js docs/game/game.css` | 2 |  |
 | Type checker |  | 2 | small untyped scripts; the tests run every function of the build |
 | Complexity / smell metrics (radon, lizard, eslint complexity ...) |  | 2 | read by hand, see the smell lines in STATE |
 | Static security scanner (bandit, semgrep, CodeQL ...) |  | 2, 5 | no server, no input that is stored; the sinks are listed in N-2-1 |

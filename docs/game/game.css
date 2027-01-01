@@ -1,0 +1,280 @@
+/* The board game on a page of its own. What the boards look like stands in ../lectures/lib/deck.css, for the lecture
+   and for this page; here is only what lies around them. */
+:root {
+  --full: 100vh;
+}
+@supports (height: 100dvh) {
+  :root {
+    --full: 100dvh; /* what the bars of a phone's browser leave */
+  }
+}
+body {
+  display: block;
+}
+.reveal {
+  box-sizing: border-box;
+  width: auto;
+  height: var(--full);
+  overflow: auto;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transition: none;
+  padding: 12px max(14px, env(safe-area-inset-right)) 14px max(14px, env(safe-area-inset-left));
+  /* the board takes the height that the title and the two buttons leave */
+  --board: min(100%, calc((var(--full) - var(--above)) * 480 / 550));
+  --above: 176px;
+  --sans: 'Lecture Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
+}
+.reveal header p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--soft);
+}
+.kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  box-sizing: border-box;
+  width: var(--board);
+  margin: 10px auto;
+}
+.kinds button {
+  min-height: 46px;
+  padding: 4px 6px;
+  border: 2px solid #ffffff2e;
+  border-radius: 10px;
+  font: inherit;
+  line-height: 1.15;
+  color: #fff;
+  background: var(--raise);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.kinds button:hover {
+  border-color: var(--gold);
+}
+.kinds b {
+  display: block;
+  font-size: 16px;
+  font-weight: 900;
+}
+.kinds span {
+  font-size: 13px;
+}
+.kinds [aria-selected='true'] {
+  border-color: var(--gold);
+  color: var(--ground);
+  background: var(--gold);
+}
+.kinds .onward:not([aria-selected='true']) {
+  animation: call 1.1s ease-in-out 4; /* every rule was there: on to the other kind */
+}
+@keyframes call {
+  50% {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px #ffcc3366;
+  }
+}
+.reveal section:not(.present) {
+  display: none;
+}
+.reveal svg.fig {
+  width: var(--board);
+  max-height: none;
+  margin: 0 auto;
+  font: 400 16px/1.35 var(--sans);
+}
+.fig a[role='button'],
+.beside li {
+  cursor: pointer;
+}
+.fig .seat:not(.on) {
+  cursor: not-allowed;
+}
+body:not(.played) .dice .pill {
+  animation: toss 1.6s ease-in-out infinite;
+}
+@keyframes toss {
+  50% {
+    fill: #fff0b8;
+  }
+}
+.beside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  width: var(--board);
+  margin: 12px auto 0;
+  font: 400 16px/1.35 var(--sans);
+}
+.reveal .beside ul {
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: #222b36;
+  background: #fff;
+}
+.reveal .beside li {
+  margin: 7px 0;
+  padding: 0;
+  line-height: inherit;
+  text-wrap: pretty;
+}
+.reveal .beside li::before {
+  content: none;
+}
+.beside li b {
+  color: #17307a;
+}
+.beside li:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.beside .chat {
+  height: 290px;
+  color: #222b36;
+}
+footer {
+  width: var(--board);
+  margin: 12px auto 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.reveal footer p {
+  margin: 0 0 4px;
+  line-height: inherit;
+  text-wrap: pretty;
+}
+.reveal footer a {
+  color: #fff;
+  font-weight: inherit;
+  text-decoration: underline;
+}
+.reveal footer a:hover {
+  color: var(--gold);
+}
+
+/* beside each other: the board on the left, everything else on the right */
+@media (min-width: 480px) and (min-aspect-ratio: 5/4) {
+  .reveal {
+    --edge: clamp(6px, 2.4vh, 24px);
+    --board: 100%;
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) auto / min(62vw, calc((var(--full) - 2 * var(--edge)) * 480 / 550)) minmax(
+        0,
+        600px
+      );
+    justify-content: center;
+    column-gap: clamp(12px, 2.6vw, 36px);
+    padding-top: var(--edge);
+    padding-bottom: var(--edge);
+  }
+  main,
+  .reveal section.present {
+    display: contents;
+  }
+  .reveal svg.fig {
+    grid-area: 1/1/5/2;
+    align-self: center;
+  }
+  header {
+    grid-area: 1/2;
+  }
+  h1,
+  .reveal header p {
+    text-align: left;
+  }
+  h1 {
+    font-size: clamp(19px, min(4.4vh, 3vw), 36px);
+  }
+  .reveal header p {
+    font-size: clamp(14px, 2.2vh, 18px);
+  }
+  .kinds {
+    grid-area: 2/2;
+    margin: clamp(6px, 1.8vh, 16px) 0;
+  }
+  .kinds button {
+    min-height: clamp(38px, 7vh, 58px);
+  }
+  .beside {
+    grid-area: 3/2;
+    overflow: auto;
+    margin: 0;
+    border-radius: 10px;
+    font-size: clamp(14px, 1.9vh, 20px);
+  }
+  .beside .chat {
+    order: 1; /* below the sentences; on a phone it stands right below its board */
+    flex: 1 1 auto;
+    min-height: 250px;
+    max-height: 340px;
+  }
+  footer {
+    grid-area: 4/2;
+    margin-top: clamp(5px, 1.6vh, 14px);
+    font-size: 12px;
+  }
+}
+/* a phone held sideways: the sentences need the room, and the upright page names the licence and the sources */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) {
+  .kinds span,
+  .reveal footer p + p {
+    display: none;
+  }
+  .kinds button {
+    min-height: 34px;
+    padding: 2px;
+  }
+  .kinds b {
+    font-size: clamp(11px, 2.3vw, 16px);
+  }
+}
+@media (max-height: 330px) and (min-aspect-ratio: 5/4) {
+  .reveal header p {
+    display: none;
+  }
+}
+
+/* a small square, as in a post of a social network: the two buttons and the board, nothing else */
+@media (max-width: 640px) and (max-height: 640px) and (min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4) {
+  .reveal {
+    display: block;
+    padding: 6px;
+    overflow: hidden;
+    --above: 50px;
+  }
+  header,
+  .beside,
+  footer,
+  .kinds span {
+    display: none;
+  }
+  .kinds {
+    width: auto;
+    margin: 0 0 6px;
+  }
+  .kinds button {
+    min-height: 32px;
+    padding: 2px 6px;
+  }
+  .reveal section.present {
+    display: block;
+  }
+}

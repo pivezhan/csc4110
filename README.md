@@ -9,6 +9,8 @@ first class to the final demos. Every stop opens its lecture, and carries its re
   up its part of the drawing, run the code on the slide.
 - **24 readings**, 18 of them with what to look for.
 - **51 exercises** inside the lectures and **4 assignments** to do on your own computer.
+- **A board game** about functional and non-functional requirements, in Lecture 2 and on
+  [a page of its own](https://pivezhan.github.io/csc4110/game/).
 - **The team projects**, one picture for each. Behind it: the problem, what the team built, and what came out
   of it. A project's own name and its repository follow once its whole team has agreed.
 
@@ -53,6 +55,19 @@ python3 tools/serve.py        # then open http://127.0.0.1:8000/
 
 Python 3.9 or newer is all it needs.
 
+## Share the board game
+
+<https://pivezhan.github.io/csc4110/game/> holds the board game of Lecture 2 without the course page around it. Every
+toss stops where the next requirement applies. With `#non-functional` at the end, the address opens the second board.
+A page of yours can show the game in a frame, from a square of 350 pixels up:
+
+```html
+<iframe src="https://pivezhan.github.io/csc4110/game/" width="480" height="480" title="A board game about requirements"></iframe>
+```
+
+The build takes both boards out of the lecture: change them there, and the game follows. After that,
+`python3 tools/thumbs.py game` takes the pictures again that a shared link shows.
+
 ## What is where
 
 | Path | What it holds |
@@ -61,6 +76,7 @@ Python 3.9 or newer is all it needs.
 | [src/lectures/](src/lectures) | the lectures, one `_interactive.qmd` file each, one block per slide |
 | [src/teams.json](src/teams.json) | the twelve team projects |
 | [docs/](docs) | the built site; the public page is [a copy of it](https://github.com/pivezhan/pivezhan.github.io/tree/main/csc4110) |
+| [docs/game/](docs/game) | the board game on a page of its own: its look, its script and its pictures |
 | [tools/](tools) | the build, the preview and the tests |
 | [plan.md](plan.md), [prompt.md](prompt.md), [devops/](devops) | how it is developed |
 
@@ -100,7 +116,7 @@ sequenceDiagram
 
 ## Change something
 
-1. Edit `src/` for what the page says, or `page.css`, `page.js` and `lectures/lib/` in `docs/` for how it
+1. Edit `src/` for what the page says, or `page.css`, `page.js`, `lectures/lib/` and `game/` in `docs/` for how it
    looks and moves. The `.html` files in `docs/` are built; edit their sources instead. When another AI model
    helps, name it under `ai` in `src/course.json`, in the table above and in `CREDITS.md`; a unit test
    looks for every name in all three.

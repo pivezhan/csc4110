@@ -202,11 +202,15 @@ def signed(slide):
     return slide[:at] + line + slide[at:]
 
 
+def taught(s):
+    """The slides of a lecture."""
+    raw = (SRC / 'lectures' / f'{s["deck"]}_interactive.qmd').read_text()
+    return slides(raw[raw.index('\n---', 4) + 4 :])
+
+
 def lecture(i):
     s = LECTURES[i]
-    raw = (SRC / 'lectures' / f'{s["deck"]}_interactive.qmd').read_text()
-    end = raw.index('\n---', 4) + 4
-    body = slides(raw[end:])
+    body = taught(s)
     body[0] = signed(body[0])
     e = html.escape
     after = LECTURES[i + 1] if i + 1 < len(LECTURES) else None
@@ -252,6 +256,107 @@ def lecture(i):
 '''
     (OUT / 'lectures' / f'{s["deck"]}_interactive.html').write_text(page)
     return s['n'], len(body), len(page)
+
+
+# ---------- the board game on a page of its own ----------
+SITE = 'https://pivezhan.github.io/csc4110/'
+HOST = next(s for s in LECTURES if s['id'] == 'requirements')  # the lecture that the game belongs to
+
+
+def boards():
+    """The two boards of the lecture, each as its drawing, its sentences, its chat room and its sources."""
+    found = []
+    for slide in (x for x in taught(HOST) if 'data-scene="board"' in x):
+        a, b = drawings(slide)[0]
+        drawing, colours = slide[a:b], iter(('red', 'blue'))
+        says = [
+            f'<b>{re.sub(" +", " ", name)}:</b> {text}'
+            for text, name in re.findall(
+                r'<g class="rule[^>]*data-no="[1-9]\d*" data-says="([^"]+)">.*?<text[^>]*>([^<]+)<', drawing
+            )
+        ]
+        says = says or re.findall(r'<li class="fragment[^>]*>(.*?)</li>', slide)
+        # the portraits of the players are cut out: the lectures share one large picture of everybody
+        drawing = re.sub(
+            r'<svg( x="[^>]*?)viewBox="[^"]*"><image href="lib/faces.webp"[^>]*/></svg>',
+            lambda m, colours=colours: f'<image href="{next(colours)}.webp"{m[1].rstrip()}/>',
+            drawing,
+        )
+        chat = re.search(r'<div class="chat no-zoom".*?\n</div>', slide, re.S)
+        chat = re.sub(r' style="[^"]*"', '', chat[0], count=1) if chat else ''
+        refs = re.search(r'<div class="refs">(.*?)</div>', slide)[1]
+        found.append((drawing.replace('="lib/', '="../lectures/lib/'), says, chat, refs.split(' · ')))
+    return found
+
+
+def game():
+    """docs/game/: the board game without the lecture around it, for a link that somebody shares or a frame."""
+    title = 'What must this game do, and how well?'
+    what = f'Toss the dice: every stop shows one requirement of the game, functional or non-functional. From {COURSE["title"]}, {COURSE["code"]}, at {COURSE["school"]}.'
+    seen = 'A wooden board game seen from above: toy houses, stations and airports around a green field with the rule of the last toss, and below it two dice beside a button that says Toss.'
+    kinds = (('functional', 'Functional', 'what it does'), ('non-functional', 'Non-functional', 'how well it does it'))
+    basis = re.search(r'based on [^·<]+', taught(HOST)[0])[0].strip()
+    tabs, panels, sources = '', '', [f'Lecture {HOST["n"]} is {basis}']
+    for (drawing, says, chat, refs), (name, kind, means) in zip(boards(), kinds):
+        first = name == kinds[0][0]
+        tabs += f'\n<button type="button" role="tab" id="tab-{name}" data-name="{name}" aria-controls="board-{name}" aria-selected="{str(first).lower()}"><b>{kind}</b> <span>{means}</span></button>'
+        panels += f"""
+<section id="board-{name}" role="tabpanel" aria-labelledby="tab-{name}"{' class="present"' if first else ''}>
+{drawing}
+<div class="beside">{chat}<ul>
+{chr(10).join(f'<li>{x}</li>' for x in says)}
+</ul></div>
+</section>"""
+        sources += refs
+    lib = lambda name: '../lectures/' + fresh(f'lib/{name}', OUT / 'lectures')  # noqa: E731
+    own = lambda name: fresh(name, OUT / 'game')  # noqa: E731
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{what}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{what}">
+<meta property="og:url" content="{SITE}game/">
+<meta property="og:image" content="{SITE}game/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{seen}">
+<meta name="twitter:card" content="player">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{what}">
+<meta name="twitter:image" content="{SITE}game/card.jpg">
+<meta name="twitter:image:alt" content="{seen}">
+<meta name="twitter:player" content="{SITE}game/">
+<meta name="twitter:player:width" content="480">
+<meta name="twitter:player:height" content="480">
+<meta name="theme-color" content="#00342e">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{lib('deck.css')}">
+<link rel="stylesheet" href="{own('game.css')}">
+</head>
+<body>
+<div class="reveal">
+<header><h1>{title}</h1>
+<p>Toss the dice. Every stop shows one requirement of the game.</p></header>
+<div class="kinds" role="tablist" aria-label="Kinds of requirements">{tabs}
+</div>
+<main>{panels}
+</main>
+<footer><p>From {out(SITE, f'{COURSE["title"]}, {COURSE["code"]}')}, {COURSE['school']}, by {COURSE['instructor']}.</p>
+<p>Share it freely and {out('https://github.com/pivezhan/csc4110#cite-this-work', 'name the source')} ({out('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}). {out(SITE + '#ai', helped())}.</p>
+<p class="sources">{' · '.join(dict.fromkeys(sources))}</p></footer>
+</div>
+<script src="{lib('scenes.js')}"></script>
+<script src="{own('game.js')}"></script>
+</body>
+</html>
+"""
+    (OUT / 'game' / 'index.html').write_text(page)
+    return len(page)
 
 
 # ---------- the page ----------
@@ -578,6 +683,8 @@ if __name__ == '__main__':
     if 'page' not in args:  # first, because the page marks their addresses with their content
         done = [lecture(i) for i, s in enumerate(LECTURES) if not only or s['n'] in only]
         print(f'{len(done)} lectures, {sum(d[1] for d in done)} slides, {sum(d[2] for d in done) / 1e6:.1f} MB')
+        if not only or HOST['n'] in only:
+            print('game/index.html', game() // 1000, 'kB')
     teams = json.loads((SRC / 'teams.json').read_text())
     print('index.html', page(teams, 'index.html') // 1000, 'kB')
     if '--draft' in args:

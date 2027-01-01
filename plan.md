@@ -41,7 +41,7 @@ private.
 ## THE REQUIREMENTS
 
 Origin: the owner, 2026-12-22; R-16 the same evening, R-17 and R-18 on 2026-12-23, R-19 on 2026-12-24,
-R-20 to R-23 on 2026-12-25, R-24 and R-25 on 2026-12-26. All are "must" except R-12, a "should".
+R-20 to R-23 on 2026-12-25, R-24 and R-25 on 2026-12-26, R-26 on 2026-12-31. All are "must" except R-12, a "should".
 
 | R-id | Requirement (one sentence, testable) | Kind | Acceptance test (what a user does and sees) | Status |
 |---|---|---|---|---|
@@ -70,6 +70,7 @@ R-20 to R-23 on 2026-12-25, R-24 and R-25 on 2026-12-26. All are "must" except R
 | R-23 | Every slide shall be readable on a phone, upright and sideways. | non-functional, usability | A-23: open Lecture 2, slide 29, on a phone; every word is there and large enough. Turn the phone; the slide takes the whole width | met, 1.9.2 |
 | R-24 | The page and this repository shall ask everyone who uses the material to cite it, and give the citation ready to copy. | functional | A-24: open About; a sentence asks for it and leads to the citation in `README.md`. The button "Cite this repository" on GitHub gives the same one, also for BibTeX | met, 1.13.0 |
 | R-25 | The page and this repository shall say under which licence others may reuse what was made for this page, and what that licence leaves out. | non-functional, legal | A-25: open About, `README.md`, Rights, and the repository on GitHub; all three name CC BY 4.0 and, for the code, the MIT licence; the README lists what they leave out | met, 1.14.0; the code, 1.15.0 |
+| R-26 | The board game of Lecture 2 shall have an address of its own, where anyone can play it without the course page, in a window of any size and in a frame on a page of others. | functional | A-26: open the address on a phone; the board fits, ten tosses show the ten functional requirements, and the second board its three qualities. Put it into a frame of 480 by 480 that allows no forms; it plays there, too | open: T-2.27 |
 
 ## THE TASKS
 
@@ -105,6 +106,7 @@ One task is one increment unless it says otherwise. A task names the requirement
   - [x] T-2.24 A citation, and the request to use it, on GitHub and on the About card (R-24)
   - [x] T-2.25 A licence for what was made for this page (R-25)
   - [x] T-2.26 A licence for its code (R-25)
+  - [ ] T-2.27 The board game on a page of its own, to be shared (R-26)
 - [ ] T-3 The names of the teams whose members have all agreed (R-09), and the repositories of those that want it
 - [ ] T-4 The first public version, 1.0.0 (all)
   - [x] T-4.1 Everything others made is licensed and credited, nothing personal is left (R-08, R-15, R-17)
