@@ -350,6 +350,7 @@ class Rules(unittest.TestCase):
             with self.subTest(f'Lecture {n}'):
                 lecture = next((SRC / 'lectures').glob(f'Lecture_{n:02}_*.qmd')).read_text()
                 self.assertIn(name, lecture.split('\n## ')[1])
+        self.assertIn(f'Lecture 2 is {bosu}', GAME.text)
 
     def test_every_ai_model_is_named_on_the_page_and_on_github(self):
         texts = {name: (ROOT / name).read_text() for name in ('README.md', 'CREDITS.md')}

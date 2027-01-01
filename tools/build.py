@@ -295,7 +295,8 @@ def game():
     what = f'Toss the dice: every stop shows one requirement of the game, functional or non-functional. From {COURSE["title"]}, {COURSE["code"]}, at {COURSE["school"]}.'
     seen = 'A wooden board game seen from above: toy houses, stations and airports around a green field with the rule of the last toss, and below it two dice beside a button that says Toss.'
     kinds = (('functional', 'Functional', 'what it does'), ('non-functional', 'Non-functional', 'how well it does it'))
-    tabs, panels, sources = '', '', []
+    basis = re.search(r'based on [^·<]+', taught(HOST)[0])[0].strip()
+    tabs, panels, sources = '', '', [f'Lecture {HOST["n"]} is {basis}']
     for (drawing, says, chat, refs), (name, kind, means) in zip(boards(), kinds):
         first = name == kinds[0][0]
         tabs += f'\n<button type="button" role="tab" id="tab-{name}" data-name="{name}" aria-controls="board-{name}" aria-selected="{str(first).lower()}"><b>{kind}</b> <span>{means}</span></button>'
